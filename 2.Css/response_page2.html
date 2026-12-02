@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      nav {
+        background-color: black;
+        padding: 10px;
+      }
+      span {
+        color: brown;
+        font-size: 40px;
+        font-weight: bold;
+        margin-right: 50px;
+      }
+      a {
+        color: white;
+        text-decoration: none;
+        font-size: 30px;
+        margin-left: 20px;
+      }
+      button {
+        padding: 3px;
+        background-color: grey;
+        color: brown;
+        float: right;
+        display: none; /*in desktop view we hide the button*/
+      }
+      @media screen and (max-width: 600px) {
+        a {
+          display: none; /* to hide the element we use diaply:none */
+        }
+        button {
+          display: inline;
+          margin-top: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <span>Teks Academy</span>
+      <a href="#">Home</a>
+      <a href="#">About</a>
+      <a href="#">Services</a>
+      <a href="#">Photos</a>
+      <button>Menu</button>
+    </nav>
+  </body>
+</html>

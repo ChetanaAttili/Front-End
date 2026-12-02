@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #main {
+        display: grid;
+        grid-template-columns: auto auto 50%;
+        grid-template-rows: auto auto;
+        /* column-gap: 20px; */
+        /* row-gap: 10px; */
+      }
+      #item1 {
+        grid-column-start: 1; /*column_number*/
+        grid-column-end: 3; /*column_number+1*/
+      }
+      #item4 {
+        grid-column-start: 2;
+        grid-column-end: 4;
+      }
+      #item3 {
+        grid-row-start: 2; /*row_number*/
+        grid-row-end: 4; /*row_number+1*/
+      }
+
+      #main div {
+        border: 2px solid black;
+        /* width: fit-content;
+        height: fit-content; */
+        background-color: aquamarine;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="main">
+      <div id="item1">1</div>
+      <div id="item2">2</div>
+      <div id="item3">3</div>
+      <div id="item4">4</div>
+      <div id="item5">5</div>
+      <div id="item6">6</div>
+    </div>
+  </body>
+</html>

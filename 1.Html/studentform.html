@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body style="background-color: rgb(234, 170, 170)">
+    <h1>Student Registration Form</h1>
+    <form>
+      <label>Roll no :</label>
+      <input type="text" required /><br /><br />
+      <label>Student name :</label>
+      <input type="text" placeholder="First Name" required />
+      -
+      <input type="text" placeholder="Last Name" required /><br /><br />
+      <label>Father's Name :</label>
+      <input type="text" /><br /><br />
+      <label>Date of Birth :</label>
+      <input type="number" placeholder="DD" min="1" max="31" required />-
+      <input type="number" placeholder="MM" min="1" max="12" required />-
+      <input
+        type="number"
+        placeholder="YYYY"
+        min="1900"
+        max="2024"
+        required
+      />(DD-MM-YY)<br /><br />
+      <label>Mobile no :</label>
+      <input type="number" placeholder="+91" min="1" max="1" readonly />-
+      <input type="number" /><br /><br />
+      <label>Email :</label>
+      <input type="email" /><br /><br />
+      <label>Password :</label>
+      <input type="password" required /><br /><br />
+      <label>Gender :</label>
+      <input type="radio" id="male" name="gender" value="male" />
+      <label for="male">Male</label>
+      <input type="radio" id="female" name="gender" value="female" />
+      <label for="female">Female</label><br /><br />
+      <label>Department :</label>
+      <input type="checkbox" value="CSE" />CSE
+      <input type="checkbox" value="IT" />IT
+      <input type="checkbox" value="ECE" />ECE
+      <input type="checkbox" value="Civil" />Civil
+      <input type="checkbox" value="Mech" />Mech<br /><br />
+      <label>Course :</label>
+      <select>
+        <option value="Select Current Course">Select Current Course</option>
+        <option value="B.Tech">B.Tech</option>
+        <option value="M.Tech">M.Tech</option></select
+      ><br /><br />
+      <label>Student Photo :</label>
+      <input type="file" /><br /><br />
+      <label>City :</label>
+      <input type="text" /><br /><br />
+      <label>Address :</label>
+      <textarea></textarea><br /><br />
+      <input type="submit" value="Register" />
+    </form>
+  </body>
+</html>

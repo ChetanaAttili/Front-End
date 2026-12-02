@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // var text ="hello"world""-->error
+      var text = 'hello"world"'; //-->ok
+      document.write(text + "<br/>");
+      var text1 = "hello'world'"; //-->ok
+      document.write(text1);
+      // escape character
+      var text2 = 'hello "world"';
+      document.write("<br/>" + text2);
+      var text3 = "hello \\world'";
+      document.write("<br/>" + text3);
+      document.write("<br/>" + text3.length + "<br/>");
+
+      //extracting string characters
+      var text = "hello javascript";
+      document.write("at() :" + text.at(0) + "<br/>");
+      document.write("at() :" + text.at(-1) + "<br/>");
+      document.write("charAt() :" + text.charAt(0) + "<br/>");
+      document.write("charAt() :" + text.charAt(-1) + "<br/>"); //can't use negative index
+      document.write("charCodeAt() :" + text.charCodeAt(0) + "<br/>"); //return unicode value of character
+      document.write("charCodeAt() :" + text.charCodeAt(-1) + "<br/>"); //can't use negative index
+      document.write("[] :" + text[0] + "<br/>");
+      document.write("[] :" + text[-1] + "<br/>"); //can't use negative index
+
+      //extract substring from string
+      var text = "Hello javascript";
+      //slice(start, end)-->return substring from start to end-1
+      document.write("slice() :" + text.slice(0, 5) + "<br/>");
+      document.write("slice() :" + text.slice(-1, -10) + "<br/>"); //can't use negative index(can't support right to left slicing)
+      document.write("slice() :" + text.slice(-10, -1) + "<br/>");
+      document.write("slice() :" + text.slice(-10) + "<br/>");
+      //substring(start, end)-->return substring from start to end-1
+      document.write("substring() :" + text.substring(0, 5) + "<br/>");
+      document.write("substring() :" + text.substring(-1, -10) + "<br/>"); //can't use negative index
+      document.write("substring() :" + text.substring(-10, -1) + "<br/>"); //can't use negative index
+      document.write("substring() :" + text.substring(-10) + "<br/>");
+      //substr(start, length)-->return substring from start to length
+      document.write("substr() :" + text.substr(6, 4) + "<br/>");
+      document.write("substr() :" + text.substr(10, 6) + "<br/>");
+      document.write("substr() :" + text.substr(-5, 4) + "<br/>");
+
+      //conversions:
+      document.write("toUpperCase() :" + text.toUpperCase() + "<br/>");
+      document.write("toLowerCase() :" + text.toLowerCase() + "<br/>");
+
+      //string to array
+      var data = Array.from(text);
+      document.write("Array.from() :" + data + "<br/>"); //treat string as array of characters
+      var data1 = text.split(" "); //split string into array of words
+      document.write("split() :" + data1 + "<br/>");
+      name = "chetana;sai;shiva;parth;priya";
+      var data2 = name.split(";");
+      document.write("split() by ; (semicolon) :" + data2 + "<br/>");
+      var data3 = name.split(";", 3); //split string into array of words
+      document.write(
+        "split() by ; (semicolon) with limit 3 :" + data3 + "<br/>",
+      );
+    </script>
+  </body>
+</html>

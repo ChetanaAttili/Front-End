@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body onload="loaded()" onresize="resized()">
+    <form onsubmit="submitted()" onreset="rested()">
+      <label>Username:</label>
+      <input type="text" onfocus="focused(this)" onblur="blured(this)" />
+      <label>course</label>
+      <input type="text" value="python" onchange="changed(this)" />
+      <input type="submit" />
+      <input type="reset" />
+    </form>
+
+    <script>
+      function resized() {
+        alert("page is resized");
+      }
+      function loaded() {
+        alert("page loaded successfully");
+      }
+      function rested() {
+        alert("form rested");
+      }
+      function submitted() {
+        alert("form submitted");
+      }
+      function focused(ele) {
+        ele.style.backgroundColor = "yellow";
+      }
+      function blured(ele) {
+        ele.style.backgroundColor = "gray";
+      }
+      function changed(ele) {
+        alert("you changed the course");
+        ele.style.backgroundColor = "red";
+      }
+    </script>
+  </body>
+</html>

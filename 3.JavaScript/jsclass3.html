@@ -1,0 +1,74 @@
+<!-- <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // var a = 10;
+      // document.write("a value is " + a + "<br/>");
+      // a = 20;
+      // document.write("after reassign the a value is " + a, "<br/>");
+      // var a = 30;
+      // document.write("after redeclare a value is ", a, "<br/>");
+
+      // let b = 40;
+      // document.write("using let keyword b value is", a, "<br/>");
+      // b = 50;
+      // document.write("after reassigning the b value is " + b);
+
+      // const c = 60;
+      // document.write("<br/>" + " c value is " + c + "<br/>");
+      // a = 10;
+      // b = "10";
+      // document.write(a === b);
+      var a = 10;
+      var b = 20;
+      add = a + b;
+      // Arthematic operator
+      document.write("Addition of two numbers : " + add + "<br/>");
+      document.write("Subtraction of two numbers : " + (a - b) + "<br/>");
+      document.write("Multiplication of two numbers : " + a * b + "<br/>");
+      document.write("Division of two numbers : " + a / b + "<br/>");
+      document.write("Modulus of two numbers : " + (a % b) + "<br/>");
+      document.write("increment of a : " + ++a + "<br/>");
+      document.write("pre drecement of b : " + --b + "<br/>");
+    </script>
+  </body>
+</html> -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      h1 {
+        color: orange;
+      }
+      span {
+        color: rgb(12, 138, 180);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>addition of two numbers : <span id="add"></span></h1>
+    <h1>Subtraction of two numbers : <span id="sub"></span></h1>
+    <h1>Multiplication of two numbers : <span id="mul"></span></h1>
+    <h1>Division of two numbers : <span id="div"></span></h1>
+    <h1>Modulo Division of two numbers : <span id="mod"></span></h1>
+    <script>
+      var a = 20;
+      var b = 20;
+      document.getElementById("add").innerHTML = a + b;
+      var c = 40;
+      document.getElementById("sub").innerHTML = c - b;
+      document.getElementById("mul").innerHTML = c * 10;
+      document.getElementById("div").innerHTML = a / 2;
+      document.getElementById("mod").innerHTML = a % c;
+    </script>
+  </body>
+</html>

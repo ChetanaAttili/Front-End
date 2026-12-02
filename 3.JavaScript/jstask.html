@@ -1,0 +1,67 @@
+<!-- <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Person Details</h1>
+    <script>
+      const person = {
+        name: "Chetana",
+        age: 22,
+        email_id: "chetana@gmail.com",
+        Phonenumber: 1234567890,
+      };
+      console.log(person);
+      // document.write(
+      //   "Name : " +
+      //     person.name +
+      //     "<br/>" +
+      //     "Age : " +
+      //     person.age +
+      //     "<br/>" +
+      //     "Email-id : " +
+      //     person.email_id +
+      //     "<br/>" +
+      //     "Phone Number : " +
+      //     person.Phonenumber +
+      //     "<br/>",
+      // );
+
+      // person.name = "sai";
+      // document.write("name is : " + person["name"] + "<br/>");
+      // person.age = 20;
+      // document.write("age is : " + person.age + "<br/>");
+
+      person.address = "tadepalligudem";
+      //here adsress is updated
+      console.log(person);
+      delete person.Phonenumber;
+      console.log(person);
+    </script>
+  </body>
+</html> -->
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      const skill = {
+        frontend: { skill1: "html", skill2: "css", skill3: "javascript" },
+        backend: { skill1: "Java", skill2: "Python", skill3: "C#" },
+        database: { skill1: "mysql", skill2: "sqlserver", skill3: "psql" },
+      };
+      // access html
+      document.write(skill.frontend.skill1 + "<br/>");
+      document.write(skill.backend["skill2"] + "<br/>");
+      document.write(skill.database.skill3);
+    </script>
+  </body>
+</html>

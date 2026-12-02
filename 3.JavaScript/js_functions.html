@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      // function myfun() {
+      //   document.write("this is without parameter function" + "<br/>");
+      // }
+      // myfun();
+      // myfun();
+      // function add(a, b) {
+      //   c = a + b;
+      //   document.write(
+      //     "Addition of " + a + " and " + b + " is : " + c + "<br/>",
+      //   );
+      // }
+      // add(7, 8);
+      // add(45.5, 5);
+
+      // function person(name, age, address = "none") {
+      //   document.write("------------------------------------------" + "<br/>");
+      //   document.write("Person name is : " + name + "<br/>");
+      //   document.write("Person age is : " + age + "<br/>");
+      //   document.write("Person address is : " + address + "<br/>");
+      // }
+
+      // person("chetana", 22, "hyd");
+      // person("akshaya", 21, "vijywada");
+      // person("jyo", 23);
+
+      // const add = (a, b) => a + b;
+      // document.write("addition of two numbers: " + add(10, 20) + "<br/>");
+
+      // const mul = (a, b) => a * b;
+      // document.write("multiplication of two number: " + mul(23, 4) + "<br/>");
+
+      // function even(num) {
+      //   if (num % 2 == 0) {
+      //     document.write("even number");
+      //   } else {
+      //     document.write("odd number");
+      //   }
+      // }
+
+      // even(32);
+
+      // const even = (num) => {
+      //   if (num % 2 == 0) {
+      //     document.write("even number");
+      //   } else {
+      //     document.write("odd number");
+      //   }
+      // };
+      // even(67);
+
+      function square(num) {
+        return num * num;
+      }
+      res = square(5);
+      document.write("square of a number:" + res + "<br/>");
+
+      // const rectangle = (l, b) => l * b;
+      // document.write("area of a rectangle " + rectangle(2, 4) + "<br/>");
+
+      const rectangle = (l, b) => {
+        return l * b;
+      };
+      document.write("area of a rectangle " + rectangle(4, 14) + "<br/>");
+
+      const circle = (radius) => {
+        document.write(
+          "area of circle is : " + 3.14 * radius * radius + "<br/>",
+        );
+      };
+
+      circle(5);
+
+      const triangle = (b, h) => 0.5 * b * h;
+      document.write("area of triangle is : " + triangle(3, 4) + "<br/>");
+    </script>
+  </body>
+</html>

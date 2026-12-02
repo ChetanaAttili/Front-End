@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <fieldset>
+      <legend>register form</legend>
+      <form method="post" action="sucess.html">
+        <label>user name:</label>
+        <input
+          type="text"
+          placeholder="enter username"
+          value="jhon"
+          name="user"
+          hidden
+          required
+        /><br /><br />
+        <label>Pan number: </label>
+        <input
+          type="text"
+          placeholder="enter pan number"
+          value="sdhfgkja35846"
+          name="pan"
+          disabled
+          required
+        /><br /><br />
+        <label>Adhar number:</label>
+        <input
+          type="number"
+          placeholder="enter adhar number"
+          name="adhar"
+          required
+        /><br /><br />
+
+        <label>Select country:</label>
+        <select>
+          <option>--Select one--</option>
+          <option>INDIA</option>
+          <option>USA</option>
+          <option>UK</option></select
+        ><br /><br />
+        <label>Course:</label>
+        <input type="text" value="java" readonly name="course" /><br /><br />
+        <label>Address:</label>
+        <textarea></textarea><br /><br />
+        <input
+          type="submit"
+          value="save"
+        /><br /><br /><!--its an predefine button because it use type="submit"-->
+      </form>
+    </fieldset>
+  </body>
+</html>
+<!--type is an attribute which specifies the type of the input field -->
+<!--hidden is an attribute which hide the field from user interface but later when we hit on save it will be saved to the server -->
+<!--disabled is used to prevent the user from interacting with the field  and the data can not be submitted to the server-->
+<!--name is used to identify the field in the form by hitting save button it submit data to the server which reflects in url ,it is mandatory to save the data in the backend -->
+<!--readonly is used to prevent the user from modifying the field , cant change the default value-->
+<!--required is used to indicate that the field is mandatory  -->
+<!--placeholder is used to provide a hint about what to enter in the field  its an message-->
+<!--value is used to specify the initial value of the field which is saved in the server  its a data-->

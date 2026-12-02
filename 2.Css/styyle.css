@@ -1,0 +1,17 @@
+#id1 {
+  background-color: brown;
+  color: blanchedalmond;
+  text-align: center;
+}
+.c1 {
+  color: blueviolet;
+}
+#id2 {
+  color: chartreuse;
+}
+#id3 {
+  color: darkolivegreen;
+}
+* {
+  background-color: black;
+}

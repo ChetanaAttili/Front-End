@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-top: 8%;
+        background: linear-gradient(to top, orange, pink);
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-attachment: fixed;
+      }
+      #main {
+        border: 2px solid black;
+        width: 400px;
+        height: 450px;
+        border-radius: 20px;
+        position: relative;
+        background-color: white;
+      }
+      img {
+        width: 180px;
+        height: 180px;
+        position: absolute;
+        border-radius: 20px;
+        top: -60px;
+        left: 110px;
+        box-shadow: 5px 5px 10px 2px gray;
+      }
+      #id1 {
+        margin-top: 150px;
+        margin-bottom: 0px;
+      }
+      #block1 {
+        text-align: center;
+      }
+      #block2 {
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+      }
+      #block3 {
+        display: flex;
+        justify-content: space-evenly;
+        align-items: center;
+        margin-top: 40px;
+      }
+      button {
+        width: 100px;
+        height: 45px;
+        font-size: 15px;
+        color: black;
+      }
+      #pink {
+        background-color: palevioletred;
+        border: none;
+        color: white;
+      }
+      .c1 {
+        margin-bottom: 0px;
+      }
+      p {
+        margin-top: 2px;
+        color: gray;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="main">
+      <div id="block1">
+        <img
+          src="https://t3.ftcdn.net/jpg/19/24/03/50/360_F_1924035011_JyvtJNByiTms0woooP9b1vZKrEU1cCWA.jpg"
+        />
+        <h1 id="id1">Alina Smith</h1>
+        <p>Senior UI/UX Designer</p>
+      </div>
+      <div id="block2">
+        <div>
+          <h1 class="c1">342</h1>
+          <p>posts</p>
+        </div>
+        <div>
+          <h1 class="c1">108k</h1>
+          <p>Followers</p>
+        </div>
+        <div>
+          <h1 class="c1">285</h1>
+          <p>Following</p>
+        </div>
+      </div>
+      <div id="block3">
+        <button id="pink">Follow</button>
+        <button>Message</button>
+      </div>
+    </div>
+  </body>
+</html>

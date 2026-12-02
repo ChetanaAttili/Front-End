@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        margin-top: 8%;
+      }
+      #main {
+        border: 2px solid black;
+        width: 400px;
+        height: 450px;
+        border-radius: 20px;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 5px 5px 20px 2px gray;
+        /* box-shadow:h-offset v-offset blur spread color */
+      }
+      #block1 {
+        background-color: rgb(23, 23, 89);
+        height: 150px;
+      }
+      img {
+        position: absolute;
+        border: 5px solid white;
+        top: 70px;
+        left: 110px;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+      }
+      #id1 {
+        margin-top: 80px;
+        margin-bottom: 0px;
+      }
+      #block2 {
+        text-align: center;
+        border: 1px solid gray;
+      }
+      #block3 {
+        display: flex;
+        justify-content: space-evenly;
+      }
+      p {
+        font-size: 20px;
+        color: rgb(105, 103, 103);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="main">
+      <div id="block1"></div>
+      <div id="block2">
+        <img
+          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbbSTK0UIZh3jinueh90IfLEGgRf5xEiwcN0ItO2qYlQ&s=10"
+        />
+
+        <h1 id="id1">Diana Sile</h1>
+        <p>England</p>
+      </div>
+      <div id="block3">
+        <div>
+          <h1>80k</h1>
+          <p>Followers</p>
+        </div>
+        <div>
+          <h1>804k</h1>
+          <p>likes</p>
+        </div>
+        <div>
+          <h1>1.4k</h1>
+          <p>photos</p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

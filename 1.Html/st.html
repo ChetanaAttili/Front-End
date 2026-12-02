@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration Form</title>
+  </head>
+
+  <body bgcolor="#FFE4E1">
+    <h1 align="center">
+      <font size="7"> Student Registration Form </font>
+    </h1>
+
+    <br />
+
+    <form>
+      <table align="center" cellpadding="10">
+        <tr>
+          <td><label for="roll">Roll no. :</label></td>
+          <td>
+            <input type="text" id="roll" name="roll" size="60" required />
+          </td>
+        </tr>
+
+        <tr>
+          <td><label>Student name :</label></td>
+          <td>
+            <input
+              type="text"
+              name="firstName"
+              placeholder="First Name"
+              required
+            />
+            -
+            <input
+              type="text"
+              name="lastName"
+              placeholder="Last Name"
+              required
+            />
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="father">Father's name :</label></td>
+          <td>
+            <input type="text" id="father" name="father" size="60" required />
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="dob">Date of birth :</label></td>
+          <td>
+            <input type="date" id="dob" name="dob" required />
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="mobile">Mobile no. :</label></td>
+          <td>
+            +91 -
+            <input
+              type="tel"
+              id="mobile"
+              name="mobile"
+              maxlength="10"
+              size="55"
+              pattern="[0-9]{10}"
+              required
+            />
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="email">Email id :</label></td>
+          <td>
+            <input type="email" id="email" name="email" size="60" required />
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="password">Password :</label></td>
+          <td>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              size="60"
+              required
+            />
+          </td>
+        </tr>
+
+        <tr>
+          <td>Gender :</td>
+          <td>
+            <input type="radio" id="male" name="gender" value="Male" required />
+            <label for="male">Male</label>
+
+            <input type="radio" id="female" name="gender" value="Female" />
+            <label for="female">Female</label>
+          </td>
+        </tr>
+
+        <tr>
+          <td>Department :</td>
+          <td>
+            <input type="checkbox" id="cse" name="department" value="CSE" />
+            <label for="cse">CSE</label>
+
+            <input type="checkbox" id="it" name="department" value="IT" />
+            <label for="it">IT</label>
+
+            <input type="checkbox" id="ece" name="department" value="ECE" />
+            <label for="ece">ECE</label>
+
+            <input type="checkbox" id="civil" name="department" value="Civil" />
+            <label for="civil">Civil</label>
+
+            <input type="checkbox" id="mech" name="department" value="Mech" />
+            <label for="mech">Mech</label>
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="course">Course :</label></td>
+          <td>
+            <select id="course" name="course" required>
+              <option value="">Select Current Course</option>
+              <option value="B.Tech">B.Tech</option>
+              <option value="B.Sc">B.Sc</option>
+              <option value="B.Com">B.Com</option>
+              <option value="BCA">BCA</option>
+              <option value="BBA">BBA</option>
+              <option value="MCA">MCA</option>
+              <option value="M.Tech">M.Tech</option>
+            </select>
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="photo">Student photo :</label></td>
+          <td>
+            <input type="file" id="photo" name="photo" accept="image/*" />
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="city">City :</label></td>
+          <td>
+            <input type="text" id="city" name="city" size="60" />
+          </td>
+        </tr>
+
+        <tr>
+          <td><label for="address">Address :</label></td>
+          <td>
+            <textarea id="address" name="address" rows="5" cols="55"></textarea>
+          </td>
+        </tr>
+
+        <tr>
+          <td colspan="2" align="center">
+            <br />
+            <input type="submit" value="Register" />
+            <input type="reset" value="Reset" />
+          </td>
+        </tr>
+      </table>
+    </form>
+  </body>
+</html>

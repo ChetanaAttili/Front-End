@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #id1 {
+        display: flex;
+        /* flex-direction: column; */
+        /* flex-direction: row; */
+        /* flex-direction: row-reverse; */
+        /* flex-direction: column-reverse; */
+
+        /* flex-wrap: wrap; */
+        /* is we defined wrap the items will automatically wrap to the next line */
+
+        flex-flow: row wrap;
+        /* flex-flow: column wrap; */
+
+        /* justify-content: space-around; */
+        /* justify-content: flex-end; */
+        /* justify-content: center; */
+        /* justify-content: space-between; */
+        /* justify-content: space-around; */
+
+        /* align-items: flex-start */
+        /* align-items: flex-end; */
+        /* align-items: center; */
+
+        justify-content: center;
+        align-items: center;
+        gap: 20px;
+
+        border: 2px solid black;
+        height: 500px;
+        background-color: blueviolet;
+      }
+      #id1 div {
+        border: 2px solid black;
+        background-color: lightblue;
+        color: brown;
+        /* margin: 10px; */
+        width: 200px;
+        height: 200px;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="id1">
+      <div>1</div>
+      <div>2</div>
+      <div>3</div>
+      <div>4</div>
+      <div>5</div>
+      <div>6</div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      p {
+        color: brown;
+      }
+      p::first-letter {
+        color: blue;
+        font-size: 40px;
+        font-weight: bold;
+      }
+      p::first-line {
+        background-color: yellow;
+        font-style: italic;
+      }
+      p::after {
+        content: "😒😒😒";
+        font-size: 30px;
+      }
+      p::before {
+        content: "Chetana";
+      }
+      /* selection changes the color of background or text when user try to copy anything */
+      p::selection {
+        background-color: black;
+      }
+      #id1 {
+        color: rgb(41, 92, 202);
+        background-color: coral;
+      }
+      #id1::placeholder {
+        color: blanchedalmond;
+        text-transform: uppercase;
+        font-style: italic;
+      }
+      ol {
+        color: blue;
+      }
+      ::marker {
+        color: brown;
+      }
+    </style>
+  </head>
+  <body>
+    <ol>
+      <li>html</li>
+      <li>css</li>
+      <li>javascript</li>
+      <li>react</li>
+    </ol>
+    <label>username:</label>
+    <input id="id1" type="text" placeholder="enter username" />
+    <p>
+      Lorem ipsum dolor sit amet consectetur adipisicing elit. Sint quod
+      voluptatum esse mollitia delectus a laborum facilis. Magnam voluptatibus
+      consectetur porro corrupti labore, tempore repellat ab quis! Eum, minus
+      placeat! Obcaecati repellendus quaerat sequi cupiditate unde officia
+      aliquam odio mollitia, doloribus aliquid delectus nesciunt harum adipisci
+      dignissimos assumenda atque sunt nisi, dolores dolorum autem? Ipsa quam
+      eaque repellat doloribus nostrum. Corrupti explicabo quidem labore id,
+      nemo molestiae quas rem temporibus eius quis saepe impedit beatae in, quam
+      porro magnam quasi accusantium reiciendis vero maxime animi. Non amet qui
+      voluptatum eligendi. Inventore veritatis porro nobis cum possimus, ex
+      cumque qui? Facere minima ad a nam, reiciendis cupiditate maiores
+      voluptatibus. Mollitia, tempora ullam atque maxime est esse quo cum
+      officia ipsa debitis. Temporibus pariatur obcaecati molestiae repellat
+      tenetur! At quaerat ipsam sunt voluptas ut harum saepe necessitatibus,
+      obcaecati quo ab officia quae. Numquam culpa nulla excepturi odio dolores
+      consequuntur mollitia necessitatibus exercitationem. Consectetur eveniet
+      qui ea maxime molestias dolores alias placeat architecto aperiam enim!
+      Iste et, ratione animi cum eveniet assumenda? Beatae amet repellendus iure
+      alias reprehenderit, sint impedit non earum aliquam. Est expedita quam
+      ipsam aperiam. Autem officiis libero temporibus, velit ad veritatis animi
+      nostrum ducimus. Ex deleniti quibusdam ea voluptas sapiente officia
+      architecto harum, omnis blanditiis vel enim animi incidunt! Ipsam
+      voluptatibus, voluptates iure dicta dolores, ducimus animi atque facilis
+      pariatur placeat quaerat vitae magnam blanditiis debitis, error maxime!
+      Dicta dolores labore neque ex cumque unde reprehenderit ducimus eum
+      soluta. Fugiat harum rem nesciunt porro corporis possimus dolore, optio,
+      dignissimos eum eos dicta corrupti vel. Explicabo sed molestiae voluptatem
+      modi excepturi nesciunt dicta delectus error, esse sapiente, quidem alias
+      culpa. Facilis nulla inventore veniam voluptatibus vero adipisci. Facere
+      molestias veniam laboriosam reprehenderit vel distinctio explicabo! Porro
+      explicabo dolorum qui omnis quo illum voluptatum ipsa, quod delectus
+      numquam vero, totam aliquam.
+    </p>
+  </body>
+</html>

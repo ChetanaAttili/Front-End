@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      h1 {
+        color: brown;
+      }
+      /* only div child h1 will get that color */
+      #div1 h1:first-child {
+        color: red;
+      }
+      #div2 h1:first-child {
+        color: purple;
+      }
+      h1:last-child {
+        color: blue;
+      }
+      h1:nth-child(3) {
+        color: green;
+      }
+      h1:nth-child(5) {
+        color: rgb(229, 229, 33);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>CSS Pseudo-classes</h1>
+    <div id="div1">
+      <h1>alice</h1>
+      <h1>bod</h1>
+      <h1>cyber</h1>
+      <h1>elon</h1>
+      <h1>musk</h1>
+      <h1>rusk</h1>
+    </div>
+    <!-- what if we have two divs? -->
+    <!-- soo we are going to give each div an id -->
+    <div id="div2">
+      <!-- in this case h2 will be the first child of div2 so condition in style fails -->
+      <h2>chetana</h2>
+      <h1>Hi im second div tag</h1>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Non optio dicta
+        porro enim placeat quis. Quas alias placeat inventore in dolores ab
+        cumque est quasi saepe, aut laboriosam reiciendis vel? Repellendus
+        numquam repudiandae perferendis eligendi placeat error, obcaecati non
+        illo aspernatur libero possimus voluptate ipsa tempora sequi cupiditate
+        voluptatem quo odio vitae deleniti officia nam distinctio, dicta
+        deserunt! Ducimus, fugit.
+      </p>
+    </div>
+  </body>
+</html>

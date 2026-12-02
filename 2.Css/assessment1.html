@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Join LinkedIn</title>
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 30px;
+      }
+
+      form {
+        width: 630px;
+        margin: auto;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 155px 216px 1fr;
+        align-items: center;
+        gap: 7px;
+        margin-bottom: 10px;
+      }
+
+      label {
+        font-weight: bold;
+        text-align: right;
+      }
+      input[type="text"],
+      input[type="email"],
+      input[type="password"] {
+        width: 210px;
+        height: 18px;
+      }
+
+      select {
+        width: 216px;
+        height: 22px;
+      }
+
+      .hint {
+        color: gray;
+        font-size: 13px;
+      }
+
+      hr {
+        margin: 25px 0;
+        border: none;
+        border-top: 1px solid #ccc;
+      }
+
+      .radio-group {
+        grid-column: 2;
+        line-height: 21px;
+      }
+
+      .radio-group label {
+        font-weight: normal;
+        text-align: left;
+      }
+
+      .radio-group input {
+        margin: 0;
+      }
+
+      p {
+        color: gray;
+        font-size: 13px;
+        margin-left: 162px;
+      }
+
+      .date-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-left: 162px;
+      }
+
+      .date-row input {
+        width: 100px;
+      }
+
+      button {
+        background-color: #168bb8;
+        color: white;
+        border: none;
+        padding: 6px 12px;
+        margin-left: 162px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <form>
+      <div class="row">
+        <label>First Name:</label>
+        <input type="text" name="first_name" />
+      </div>
+
+      <div class="row">
+        <label>Last Name:</label>
+        <input type="text" name="last_name" />
+      </div>
+
+      <div class="row">
+        <label>Email:</label>
+        <input type="email" name="email" />
+        <span class="hint">🔒 We don't spam</span>
+      </div>
+
+      <div class="row">
+        <label>Password:</label>
+        <input type="password" name="password" />
+        <span class="hint">6 or more characters</span>
+      </div>
+
+      <div class="row">
+        <label>Re-enter Password:</label>
+        <input type="password" name="re_password" />
+      </div>
+
+      <div class="row">
+        <label>Country:</label>
+        <select name="country">
+          <option>United States</option>
+          <option>India</option>
+          <option>UK</option>
+          <option>Australia</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label>Postal Code:</label>
+        <input type="text" name="postal_code" placeholder="eg: 94043" />
+        <span class="hint"
+          >Only your region will be public,<br />not your postal code</span
+        >
+      </div>
+
+      <hr />
+
+      <div class="row">
+        <label>I am currently:</label>
+
+        <div class="radio-group">
+          <input type="radio" name="status" value="employed" /> employed<br />
+
+          <input type="radio" name="status" value="business" /> a business
+          owner<br />
+
+          <input type="radio" name="status" value="looking" /> looking for
+          work<br />
+
+          <input type="radio" name="status" value="independent" /> working
+          independently<br />
+
+          <input type="radio" name="status" value="student" /> a student
+        </div>
+      </div>
+
+      <br />
+
+      <div class="row">
+        <label>Company:</label>
+        <input type="text" name="company" />
+      </div>
+
+      <div class="row">
+        <label>Title:</label>
+        <input type="text" name="title" />
+      </div>
+
+      <div class="row">
+        <label>Industry:</label>
+        <select name="industry">
+          <option>Choose industry...</option>
+          <option>IT</option>
+          <option>Marketing</option>
+          <option>Consultancy</option>
+          <option>Finance</option>
+        </select>
+      </div>
+
+      <p>Choose the industry that best describes your primary expertise</p>
+
+      <hr />
+
+      <div class="row">
+        <label>Education:</label>
+        <select name="education">
+          <option>Choose...</option>
+          <option>BTech</option>
+          <option>BSc</option>
+          <option>BCom</option>
+          <option>MTech</option>
+          <option>MBA</option>
+        </select>
+      </div>
+
+      <div class="row">
+        <label>Dates Attended:</label>
+        <div class="date-row">
+          <select>
+            <option>Choose...</option>
+            <option>2022</option>
+            <option>2023</option>
+            <option>2024</option>
+            <option>2025</option>
+            <option>2026</option>
+          </select>
+
+          to
+
+          <select>
+            <option>Choose...</option>
+            <option>2026</option>
+            <option>2027</option>
+            <option>2028</option>
+            <option>2029</option>
+          </select>
+        </div>
+      </div>
+
+      <p>Current students: enter your expected graduation year</p>
+
+      <button type="submit">Join LinkedIn</button>
+    </form>
+  </body>
+</html>

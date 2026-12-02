@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile Cards</title>
+
+    <style>
+      body {
+        background-color: #f0f0f0;
+        font-family: Arial, sans-serif;
+      }
+
+      #main {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 40px;
+      }
+
+      .card {
+        width: 300px;
+        height: 425px;
+        background-color: white;
+        border-radius: 25px;
+        text-align: center;
+        border: 1px solid lightgray;
+      }
+
+      .photo_bg {
+        background-color: royalblue;
+        height: 200px;
+        border-radius: 25px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      #photo {
+        width: 130px;
+        height: 130px;
+        border-radius: 50%;
+        border: 4px solid white;
+      }
+
+      .content {
+        padding: 10px 20px;
+      }
+
+      h2 {
+        font-size: 20px;
+        font-weight: normal;
+      }
+
+      p {
+        color: gray;
+        line-height: 1.5;
+      }
+
+      .view {
+        background-color: royalblue;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 12px;
+        cursor: pointer;
+      }
+
+      .view:hover {
+        background-color: blue;
+      }
+
+      #dots {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin: 30px;
+      }
+
+      #dots div {
+        width: 12px;
+        height: 12px;
+        background-color: royalblue;
+        border-radius: 50%;
+      }
+
+      #heading {
+        background-color: royalblue;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        border-radius: 20px;
+        margin: 40px auto;
+        width: 75%;
+      }
+
+      @media (max-width: 700px) {
+        #main {
+          flex-direction: column;
+        }
+
+        #heading {
+          width: 90%;
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="main">
+      <div class="card">
+        <div class="photo_bg">
+          <img
+            id="photo"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbWcFB9CX3izbNnqeCMFV0tel4uVG6jFgSgp2zk8V1rA&s=10"
+            alt="Steve Jobs"
+          />
+        </div>
+
+        <div class="content">
+          <h2>Steve Jobs</h2>
+          <p>
+            Steve Jobs was the co-founder of Apple. He was a great businessman
+            and innovator who changed the world of technology.
+          </p>
+          <button class="view">View More</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="photo_bg">
+          <img
+            id="photo"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRSGHG5hqH7O1pY5Ihdej6OkxrBGQdVMFWinEFuSEsKA&s=10"
+            alt="Princess Diana"
+          />
+        </div>
+
+        <div class="content">
+          <h2>Princess Diana</h2>
+          <p>
+            Princess Diana was known for her kindness. She helped many people
+            and supported several charitable organizations.
+          </p>
+          <button class="view">View More</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="photo_bg">
+          <img
+            id="photo"
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVMqchMBk03giuP-e-od_iqAfDVGxfCvHB-c2z6eyIqQ&s=10"
+            alt="Fyodor Dostoevsky"
+          />
+        </div>
+
+        <div class="content">
+          <h2>Fyodor Dostoevsky</h2>
+          <p>
+            Fyodor Dostoevsky was a famous Russian writer. He wrote many popular
+            novels about human life and emotions.
+          </p>
+          <button class="view">View More</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="dots">
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+
+    <h1 id="heading">Responsive Sliding Cards in HTML CSS JS</h1>
+  </body>
+</html>

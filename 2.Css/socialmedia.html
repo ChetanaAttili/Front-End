@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #main {
+        display: flex;
+        /* flex-direction: row; */
+        justify-content: space-around;
+        align-items: center;
+        gap: 20px;
+        flex-flow: row wrap;
+        margin-top: 100px;
+      }
+      #main div {
+        border: 2px solid black;
+        text-align: center;
+        width: 300px;
+        height: fit-content;
+      }
+      #main img {
+        width: 100px;
+        height: 100px;
+      }
+      #bgcolor {
+        background-color: rgb(217, 76, 97);
+      }
+      button {
+        margin-bottom: 20px;
+        border-radius: 20px;
+        border: none;
+      }
+      #black {
+        background-color: black;
+        color: white;
+        padding: 10px 20px;
+        width: 150px;
+        height: 40px;
+      }
+      #pink {
+        background-color: white;
+        color: rgb(206, 80, 99);
+        padding: 10px 20px;
+        width: 150px;
+        height: 40px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="main">
+      <div>
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/25/25660.png"
+          alt="Twitter Logo"
+        />
+        <h1>TWITTER</h1>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Saepe
+          cupiditate, nesciunt assumenda earum consectetur illo esse mollitia
+          cum quasi similique quaerat omnis qui commodi, sequi unde eum nisi
+          nobis explicabo?
+        </p>
+        <button id="black">READ MORE</button>
+      </div>
+      <div id="bgcolor">
+        <img
+          style="mix-blend-mode: lighten"
+          src="https://www.citypng.com/public/uploads/preview/hd-white-outline-round-instagram-logo-icon-png-7017516951188810uvfjvesqu.png"
+          alt="Instagram Logo"
+        />
+        <h1>INSTAGRAM</h1>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Saepe
+          cupiditate, nesciunt assumenda earum consectetur illo esse mollitia
+          cum quasi similique quaerat omnis qui commodi, sequi unde eum nisi
+          nobis explicabo?
+        </p>
+        <button id="pink">READ MORE</button>
+      </div>
+      <div>
+        <img
+          src="https://cdn-icons-png.flaticon.com/512/152/152810.png"
+          alt="Youtube Logo"
+        />
+        <h1>YOUTUBE</h1>
+        <p>
+          Lorem ipsum dolor sit amet consectetur adipisicing elit. Saepe
+          cupiditate, nesciunt assumenda earum consectetur illo esse mollitia
+          cum quasi similique quaerat omnis qui commodi, sequi unde eum nisi
+          nobis explicabo?
+        </p>
+        <button id="black">READ MORE</button>
+      </div>
+    </div>
+  </body>
+</html>

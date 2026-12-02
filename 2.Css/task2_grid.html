@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      #main {
+        display: grid;
+        grid-template-columns: auto auto auto;
+        grid-template-rows: auto auto auto;
+        height: 400px;
+      }
+      #item1 {
+        grid-column-start: 1;
+        grid-column-end: 3;
+      }
+      #item3 {
+        grid-column-start: 1;
+        grid-column-end: 3;
+        /* grid-row-start: 2;
+        grid-row-end: 4; */
+        grid-row: 2/4;
+      }
+      #main div {
+        border: 2px solid black;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="main">
+      <div id="item1">img1</div>
+      <div id="item2">img2</div>
+      <div id="item3">img3</div>
+      <div id="item4">img4</div>
+      <div id="item5">img5</div>
+    </div>
+  </body>
+</html>

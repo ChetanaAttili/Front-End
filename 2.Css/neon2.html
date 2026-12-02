@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        background-image: url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTtxAebJ1DKPYPVVaFiBYZX6OoEKrd3Dpdz39EZlAQSM8i5Sinjm9uQHoEU&s=10);
+        background-size: cover;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        background-position: center;
+      }
+      #card {
+        border: 1px solid black;
+        width: 350px;
+        height: fit-content;
+        padding: 10px;
+        border-radius: 20px;
+        text-align: center;
+        margin-left: 40%;
+        margin-top: 10%;
+        margin-right: 40%;
+        background: linear-gradient(to bottom, #172b3a, #006878);
+      }
+
+      #icon {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 20px;
+        border-radius: 100%;
+        margin-top: 20px;
+      }
+      input {
+        width: 225px;
+        height: 30px;
+        margin-bottom: 10px;
+        text-align: center;
+        color: rgb(51, 213, 213);
+        background-color: transparent;
+        border: none;
+        border-bottom: 1px solid rgb(135, 169, 211);
+        font-weight: bold;
+      }
+      #button {
+        width: 150px;
+        height: 30px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+        background-color: white;
+        color: rgb(30, 130, 130);
+        font-weight: bold;
+        font-size: 13px;
+        border-radius: 20px;
+        border-width: 1px;
+      }
+
+      p {
+        padding-left: 10px;
+        padding-right: 10px;
+
+        color: white;
+      }
+      a {
+        color: white;
+      }
+      hr {
+        border-color: rgb(135, 169, 211);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="card">
+      <img
+        id="icon"
+        src="https://www.shutterstock.com/shutterstock/videos/4085131871/thumb/12.jpg?ip=x480"
+        alt="logo"
+      /><br />
+      <input type="text" placeholder="Your name" name="name" /><br />
+      <input type="text" placeholder="E-mail address" name="email" /><br />
+      <input type="password" placeholder="Password" name="password" /><br />
+      <input type="submit" value="Sign up" id="button" />
+      <p>
+        By creating an account, you agree to accept<br />
+        our <a href="#">Terms</a> and
+        <a href="#">Privacy Policy</a>
+      </p>
+      <hr />
+      <p>Already have an account? <a href="#">Log in</a></p>
+    </div>
+  </body>
+</html>
