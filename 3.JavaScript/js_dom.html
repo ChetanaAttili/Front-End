@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <!-- getElementById() --return the element with the specified id 
+    <h1 id="id1">HTML</h1>
+    <h1 id="id2">Python</h1>
+     <script>
+      document.getElementById("id1").innerHTML = "JavaScript";
+      document.getElementById("id2").innerHTML = "java";
+    </script> -->
+
+    <!-- getElementsByClassName()-return the elements with the specified class name
+    <h1 class="c1">Python</h1>
+    <h1 class="c1">Java</h1>
+    <h1 class="c2">hi jhon</h1>
+     <script>
+      document.getElementsByClassName("c1")[0].innerHTML = "JavaScript"; //we need to specifiy the index of the element cause same class name is used for multiple elements
+      document.getElementsByClassName("c1")[1].innerHTML = "react";
+      document.getElementsByClassName("c2")[0].innerHTML = "Bye jhon";
+    </script> -->
+
+    <!-- getElementsByTagName() --return the elements with the specified tag name 
+    <h1 id="id3">Hi,Welcome to the website</h1>
+    <h3>Login Successful</h3>
+    <script>
+      // document.getElementsByTagName("h1")[5].innerHTML = "Hello,Welcome user";
+      // document.getElementsByTagName("h3")[0].innerHTML = "Logout successful";
+
+      //document.querySelector()
+      document.querySelector("#id3").innerHTML = "Hello,Welcome user";
+      document.querySelector("h3").innerHTML = "Logout successful";
+      document.querySelector(".c1").innerHTML = "JavaScript";
+      document.querySelectorAll(".c1")[1].innerHTML = "React";
+      ele = document.querySelectorAll(".c1"); //in this ele element all the elements with class name c1 are stored in the form of array
+      ele[1].innerHTML = "ReactJS";
+    </script>-->
+    <h1>Dom Manipulations</h1>
+    <h1>html</h1>
+    <h1>css</h1>
+    <h1>javascript</h1>
+    <script>
+      ele = document.querySelectorAll("h1");
+      ele[1].innerHTML = "python";
+      ele[2].innerHTML = "java";
+    </script>
+  </body>
+</html>
