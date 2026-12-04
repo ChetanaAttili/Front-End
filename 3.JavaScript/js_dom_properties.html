@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1 id="id2" onclick="clicked()">
+      hello this is an DOM property(changing an element)
+    </h1>
+    <img
+      id="id1"
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFdStVbKfTorEIXnjCYEkoH-5Zmzz1X2ZZi1Fj9TQhcA&s=10"
+      width="300"
+      height="300"
+    /><br />
+    <button onclick="change()">change</button>
+    <button onclick="undo()">undo</button>
+    <button onclick="inc()">+</button>
+    <button onclick="dec()">-</button>
+    <button onclick="refresh()">refresh</button>
+    <button onclick="add()">add an attribute</button>
+    <button onclick="dark()">dark mode</button>
+    <button onclick="light()">light mode</button>
+
+    <script>
+      function dark() {
+        ele = document.querySelector("body");
+        ele.style.backgroundColor = "black";
+        ele.style.color = "white";
+      }
+      function light() {
+        el = document.querySelector("body");
+        ele.style.backgroundColor = "white";
+        ele.style.color = "black";
+      }
+
+      function clicked() {
+        ele = document.querySelector("#id2");
+        ele.style.backgroundColor = "red";
+        ele.style.color = "white";
+      }
+      function add() {
+        document.querySelector("#id1").setAttribute("alt", "no-image");
+      }
+      function refresh() {
+        ele = document.querySelector("#id2");
+        ele.style.backgroundColor = "white";
+        ele.style.color = "black";
+        document.querySelector("#id1").width = 300;
+        document.querySelector("#id1").height = 300;
+      }
+      function inc() {
+        ele = document.querySelector("#id1");
+        w = ele.width;
+        h = ele.height;
+        ele.width = w + 10;
+        ele.height = h + 10;
+      }
+      function dec() {
+        document.querySelector("#id1").width -= 10;
+        document.querySelector("#id1").height -= 10;
+      }
+      function change() {
+        document.querySelector("#id1").src =
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRjxOJ9EQ0HNxu-E7yyAzwYnQpnoeZBCx9rqp7iYHfvKQ&s=10";
+      }
+      function undo() {
+        document.querySelector("#id1").src =
+          "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFdStVbKfTorEIXnjCYEkoH-5Zmzz1X2ZZi1Fj9TQhcA&s=10";
+      }
+    </script>
+  </body>
+</html>
