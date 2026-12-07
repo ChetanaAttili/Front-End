@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <script>
+      data = "hello javascript";
+      p = /Hello/;
+      // pattern follows the sequence of characters in the string
+      q = /heoll/;
+      //javascript is a case sensitive language so it will return false if the case is not matched
+      document.write(p.test(data));
+      document.write("<br>");
+      document.write(q.test(data));
+
+      p1 = new RegExp("java");
+      document.write("<br/>" + p1.test(data));
+
+      document.write("<br/>" + data.match(p)); //if data not found it will return null
+
+      document.write("<br/>" + data.replace("javascript", "python"));
+
+      document.write("<br/>" + data.search("a")); //returns the index of the first occurrence of the specified value, or -1 if not found
+    </script>
+  </body>
+</html>
