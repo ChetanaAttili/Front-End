@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Form</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f2f3f8;
+            font-family: Arial, sans-serif;
+        }
+
+        #main {
+            background-color: white;
+            width: 400px;
+            margin: 50px auto;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        nav {
+            background-color: navy;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin: -25px -25px 20px;
+            border-radius: 10px 10px 0 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        input:not([type="radio"]):not([type="submit"]) {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input[type="radio"] {
+            margin: 10px 5px;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background-color: navy;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        input[type="submit"]:hover {
+            background-color: darkblue;
+        }
+
+        span {
+            font-size: 13px;
+        }
+
+        p {
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        a {
+            color: navy;
+            text-decoration: none;
+        }
+
+        @media(max-width: 450px) {
+            #main {
+                width: 95%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div id="main">
+
+        <nav>
+            <h1>Create Form</h1>
+            <p>Fill the form completely</p>
+        </nav>
+
+        <form name="myform" onsubmit="return valid()">
+
+            <label>First Name:</label>
+            <input type="text" name="fname" placeholder="Enter your first name">
+            <span id="firstname" style="color:red;"></span>
+            <br><br>
+
+            <label>Last Name:</label>
+            <input type="text" name="lname" placeholder="Enter your last name">
+            <span id="lastname" style="color:red;"></span>
+            <br><br>
+
+            <label>Email:</label>
+            <input type="email" name="email" placeholder="example@gmail.com">
+            <span id="emailmsg" style="color:red;"></span>
+            <br><br>
+
+            <label>Password:</label>
+            <input type="password" name="pwd" placeholder="Enter your password">
+            <span id="passwordmsg" style="color:red;"></span>
+            <br><br>
+
+            <label>Confirm Password:</label>
+            <input type="password" name="cnfrmpwd" placeholder="Re-enter your password">
+            <span id="confirmmsg" style="color:red;"></span>
+            <br><br>
+
+            <label>Gender:</label>
+
+            <input type="radio" name="gender" value="male"> Male
+            <input type="radio" name="gender" value="female"> Female
+
+            <span id="gendermsg" style="color:red;"></span>
+
+            <br><br>
+
+            <input type="submit" value="Register">
+
+        </form>
+
+        <p>Already have an account? <a href="#">Sign in</a></p>
+
+    </div>
+
+    <script>
+
+        function valid() {
+
+            var fn = document.forms["myform"]["fname"].value;
+            var ln = document.forms["myform"]["lname"].value;
+            var em = document.forms["myform"]["email"].value;
+            var p = document.forms["myform"]["pwd"].value;
+            var cp = document.forms["myform"]["cnfrmpwd"].value;
+
+            var fnp = /^[A-Za-z]+$/;
+            var emp = /^[a-zA-Z0-9._%+-]+@gmail\.com$/;
+            var pp = /^[A-Z][a-z]+[@#_][0-9]{2}$/;
+
+            // FIRST NAME
+
+            if (fn == "") {
+                document.getElementById("firstname").innerHTML = "Enter First Name";
+                return false;
+            }
+            else if (!fnp.test(fn)) {
+                document.getElementById("firstname").innerHTML = "Only alphabets allowed";
+                return false;
+            }
+            else {
+                document.getElementById("firstname").innerHTML = "";
+            }
+
+            // LAST NAME
+
+            if (ln == "") {
+                document.getElementById("lastname").innerHTML = "Enter Last Name";
+                return false;
+            }
+            else if (!fnp.test(ln)) {
+                document.getElementById("lastname").innerHTML = "Only alphabets allowed";
+                return false;
+            }
+            else {
+                document.getElementById("lastname").innerHTML = "";
+            }
+
+            // EMAIL
+
+            if (em == "") {
+                document.getElementById("emailmsg").innerHTML = "Enter Email";
+                return false;
+            }
+            else if (!emp.test(em)) {
+                document.getElementById("emailmsg").innerHTML = "Enter Valid Gmail";
+                return false;
+            }
+            else {
+                document.getElementById("emailmsg").innerHTML = "";
+            }
+
+            // PASSWORD
+
+            if (p == "") {
+                document.getElementById("passwordmsg").innerHTML = "Enter Password";
+                return false;
+            }
+            else if (!pp.test(p)) {
+                document.getElementById("passwordmsg").innerHTML = "Example: Hello@12";d
+                return false;
+            }
+            else {
+                document.getElementById("passwordmsg").innerHTML = "";
+            }
+
+            // CONFIRM PASSWORD
+
+            if (cp == "") {
+                document.getElementById("confirmmsg").innerHTML = "Confirm Password";
+                return false;
+            }
+            else if (p != cp) {
+                document.getElementById("confirmmsg").innerHTML = "Password not matching";
+                return false;
+            }
+            else {
+                document.getElementById("confirmmsg").innerHTML = "";
+            }
+
+            // GENDER
+
+            var gender = document.querySelector('input[name="gender"]:checked');
+
+            if (gender == null) {
+                document.getElementById("gendermsg").innerHTML = "Select Gender";
+                return false;
+            }
+            else {
+                document.getElementById("gendermsg").innerHTML = "";
+            }
+
+            // SUCCESS
+
+            alert("Registration Successful!");
+
+            document.forms["myform"]["fname"].value = "";
+            document.forms["myform"]["lname"].value = "";
+            document.forms["myform"]["email"].value = "";
+            document.forms["myform"]["pwd"].value = "";
+            document.forms["myform"]["cnfrmpwd"].value = "";
+
+            gender.checked = false;
+
+            return false;
+        }
+
+    </script>
+
+</body>
+</html>

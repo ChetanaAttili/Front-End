@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div>
+        <h1>TODO LIST</h1>
+        <input type="text" placeholder="Enter your task" id="task" value=""/>
+        <button onclick="add()">ADD</button>
+        <ol id="list">
+
+        </ol>
+    </div>
+    <script>
+        var ol=document.getElementById("list");
+        
+        function add(){
+           data = document.getElementById("task").value;
+           var item=document.createElement('li')
+           //content
+           var span=document.createElement('span')
+           span.innerHTML=data;
+           item.appendChild(span);
+           ol.appendChild(item);
+
+           //empty the input box
+           document.getElementById("task").value="";
+            
+           //create delete button
+           bt1=document.createElement("button")
+           bt1.innerHTML="Delete"
+           item.appendChild(bt1)
+
+           // adding functionality to delete button
+           bt1.onclick=function(){
+            ol.removeChild(item)
+           }
+
+           //create edit button
+           bt2=document.createElement("button")
+           bt2.innerHTML="Edit"
+           item.appendChild(bt2)
+
+           //adding funcionality to the edit button
+           bt2.onclick=function(){
+            let newdata=prompt("edit the task",span.innerHTML)
+            span.innerHTML=newdata
+           }
+        }
+    </script>
+
+
+</body>
+</html>

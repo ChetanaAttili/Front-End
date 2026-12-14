@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="div">
+
+    </div>
+    <button id="add">add</button>
+    <button id="delete">delete</button>
+    <button id="bt1">double click</button>
+    <script>
+        //finding the variables
+        div=document.getElementById("div")
+        addbt=document.getElementById("add")
+        delbt=document.getElementById("delete")
+        bt1=document.getElementById("bt1")
+
+        //adding event listener
+        addbt.addEventListener("click",()=>{
+            div.innerHTML="HELLO EVERYONE"
+        })
+
+        delbt.addEventListener("click",()=>{
+            div.innerHTML=""
+        }) 
+
+        bt1.addEventListener("dblclick",()=>{
+            alert("you clicked a button ")
+        })
+    </script>
+</body>
+</html>

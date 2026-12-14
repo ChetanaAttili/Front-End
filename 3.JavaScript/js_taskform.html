@@ -1,0 +1,360 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #f2f3f8;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        #main {
+            background-color: white;
+            width: 40%;
+            max-width: 600px;
+            min-width: 320px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+            overflow: hidden;
+        }
+
+        #header {
+            background-color: navy;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #form {
+            padding: 25px;
+        }
+
+        .row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .field {
+            flex: 1;
+            min-width: 0;
+            margin-bottom: 15px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+
+        input:not([type="radio"]):not([type="checkbox"]),
+        select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input[type="radio"],
+        input[type="checkbox"] {
+            margin-right: 5px;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: navy;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: darkblue;
+        }
+
+        @media(max-width: 768px) {
+            #main {
+                width: 100%;
+            }
+
+            .row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="main">
+
+    <div id="header">
+        <h2>Registration Form</h2>
+        <p>Enter your details</p>
+    </div>
+
+    <div id="form">
+
+        <form name="myform" onsubmit="return valid()">
+
+            <div class="row">
+
+                <div class="field">
+                    <label>First Name</label>
+                    <input type="text" id="fname" name="fname" placeholder="Enter your first name">
+                    <span class="error" id="fmsg"></span>
+                </div>
+
+                <div class="field">
+                    <label>Last Name</label>
+                    <input type="text" id="lname" name="lname" placeholder="Enter your last name">
+                    <span class="error" id="lmsg"></span>
+                </div>
+
+            </div>
+
+            <div class="field">
+                <label>Email</label>
+                <input type="text" id="email" name="email" placeholder="example@gmail.com">
+                <span class="error" id="emsg"></span>
+            </div>
+
+            <div class="field">
+                <label>Mobile Number</label>
+                <input type="text" id="mobile" name="mobile" placeholder="Enter 10 digits phone number">
+                <span class="error" id="mmsg"></span>
+            </div>
+
+            <div class="field">
+                <label>Date of Birth</label>
+                <input type="date" id="dob" name="dob">
+                <span class="error" id="dmsg"></span>
+            </div>
+
+            <div class="field">
+                <label>Gender</label>
+
+                <input type="radio" name="gender" value="Male"> Male
+                <input type="radio" name="gender" value="Female"> Female
+                <input type="radio" name="gender" value="Other"> Other
+
+                <br>
+                <span class="error" id="gmsg"></span>
+            </div>
+
+            <div class="field">
+                <label>Course</label>
+
+                <select name="course" id="course">
+                    <option value="">Select Course</option>
+                    <option value="Java">Java</option>
+                    <option value="Python">Python</option>
+                    <option value="Web Development">Web Development</option>
+                    <option value="Data Science">Data Science</option>
+                </select>
+
+                <span class="error" id="cmsg"></span>
+            </div>
+
+            <div class="field">
+                <label>Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password"
+                       onclick="enable()">
+
+                <p id="hint" style="display:none; color:gray; font-size:12px;">
+                    Password must contain:
+                    <br>1. First letter uppercase
+                    <br>2. At least one lowercase letter
+                    <br>3. One special character (@ # _ -)
+                    <br>4. Two digits at the end
+                </p>
+
+                <span class="error" id="pmsg"></span>
+            </div>
+
+            <div class="field">
+                <label>Confirm Password</label>
+                <input type="password" id="confirm" name="confirm" placeholder="Re-enter your password">
+                <span class="error" id="cpmsg"></span>
+            </div>
+
+            <div class="field">
+                <input type="checkbox" id="terms" name="terms">
+                I agree to the Terms and Conditions
+                <br>
+                <span class="error" id="tmsg"></span>
+            </div>
+
+            <button type="submit">Register</button>
+
+        </form>
+    </div>
+</div>
+
+<script>
+
+    function enable() {
+        document.getElementById("hint").style.display = "block";
+    }
+
+    function valid() {
+
+         fname = document.forms["myform"]["fname"].value;
+         lname = document.forms["myform"]["lname"].value;
+         email = document.forms["myform"]["email"].value;
+         mobile = document.forms["myform"]["mobile"].value;
+         dob = document.forms["myform"]["dob"].value;
+         course = document.forms["myform"]["course"].value;
+         password = document.forms["myform"]["password"].value;
+         confirm = document.forms["myform"]["confirm"].value;
+
+         fp = /^[A-z]+$/;
+         ep = /^[a-zA-Z0-9._%+-]+@gmail.com$/;
+         mp = /^[6-9]{1}[0-9]{9}$/;
+         pp = /^[A-Z][a-z]+[@#_-][0-9]{2}$/;
+
+        // FIRST NAME
+
+        if (!fp.test(fname)) {
+            document.getElementById("fmsg").innerHTML = "Only alphabets allowed";
+            document.getElementById("fname").style.border = "1px solid red";
+            return false;
+        }
+        else {
+            document.getElementById("fmsg").innerHTML = "";
+        }
+
+        // LAST NAME
+
+         if (!fp.test(lname)) {
+            document.getElementById("lmsg").innerHTML = "Only alphabets allowed";
+            document.getElementById("lname").style.border = "1px solid red";
+            return false;
+        }
+        else {
+            document.getElementById("lmsg").innerHTML = "";
+        }
+
+        // EMAIL
+
+        if (!ep.test(email)) {
+            document.getElementById("emsg").innerHTML = "Enter valid Email";
+            document.getElementById("email").style.border = "1px solid red";
+            return false;
+        }
+        else {
+            document.getElementById("emsg").innerHTML = "";
+        }
+
+        // MOBILE
+         if (!mp.test(mobile)) {
+            document.getElementById("mmsg").innerHTML = "Enter valid 10 digit number";
+            document.getElementById("mobile").style.border = "1px solid red";
+            return false;
+        }
+        else {
+            document.getElementById("mmsg").innerHTML = "";
+        }
+
+        // DATE OF BIRTH
+
+         if (new Date(dob) >= new Date()) {
+            document.getElementById("dmsg").innerHTML = "Enter a past date";
+            document.getElementById("dob").style.border = "1px solid red";
+            return false;
+        }
+        else {
+            document.getElementById("dmsg").innerHTML = "";
+        }
+
+        // GENDER
+
+         if (g == "") {
+                document.getElementById("gendermsg").innerHTML = "Select Gender";
+                return false;
+            }
+            else {
+                document.getElementById("gendermsg").innerHTML = "";
+            }
+
+        // COURSE
+
+        if (course == "") {
+            document.getElementById("cmsg").innerHTML = "Select Course";
+            document.getElementById("course").style.border = "1px solid red";
+            return false;
+        }
+        else {
+            document.getElementById("cmsg").innerHTML = "";
+        }
+
+        // PASSWORD
+         if (password.length < 8) {
+            document.getElementById("pmsg").innerHTML = "Minimum 8 characters required";
+            document.getElementById("password").style.border = "1px solid red";
+            return false;
+        }
+        else if (!pp.test(password)) {
+            document.getElementById("pmsg").innerHTML = "Example: Hello@12";
+            document.getElementById("password").style.border = "1px solid red";
+            return false;
+        }
+        else {
+            document.getElementById("pmsg").innerHTML = "";
+        }
+
+        // CONFIRM PASSWORD
+
+        if (confirm == "") {
+            document.getElementById("cpmsg").innerHTML = "Confirm Password";
+            document.getElementById("confirm").style.border = "1px solid red";
+            return false;
+        }
+        else if (password != confirm) {
+            document.getElementById("cpmsg").innerHTML = "Passwords do not match";
+            document.getElementById("confirm").style.border = "1px solid red";
+            return false;
+        }
+        else {
+            document.getElementById("cpmsg").innerHTML = "";
+        }
+
+        // TERMS
+
+        var terms = document.forms["myform"]["terms"].checked;
+
+        if (terms == false) {
+            document.getElementById("tmsg").innerHTML = "Accept Terms and Conditions";
+            return false;
+        }
+        else {
+            document.getElementById("tmsg").innerHTML = "";
+        }
+
+        alert("Registration Successful!");
+
+        return false;
+    }
+
+</script>
+
+</body>
+</html>
