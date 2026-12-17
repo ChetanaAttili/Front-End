@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // 2.template literals 
+
+        // var name="jhon";
+        // var address="hyd";
+        // // document.write("name is "+name+" address id " +address+"<br/>");
+        // document.write(`name is ${name}, address is ${address}`+"<br/>")
+
+        // var a=10;
+        // var b=20;
+        // document.write(`addition of ${a} and ${b} is ${a+b}`)
+
+        //3.default parameters
+        // function person(name,age,address="vij"){//here address="vij" is set as default if user doesn't send any paramaters default will be set 
+        //     document.write(`name is : ${name} , age is : ${age} , address is : ${address}`+"<br/>")
+        // }
+        // person("chetana",22,"andhra")
+        // person("sai",19)
+        // person("prasad")
+
+
+        //4. destruct
+        // 4.1.array desturct
+        // const fruit=["apple","mango","lemon"]
+        // const[f1,f2,f3]=fruit
+        // document.write(f1+"<br/>")
+        // document.write(f2+"<br/>")
+        // document.write(f3+"<br/>")
+
+        // //4.2.object destruct
+        // const car={name:"BMW",price:"567890",color:"red"}
+        // const{name,price,color}=car;
+        // document.write(`car name is ${name}`+"<br/>")
+        // document.write("price of the car "+price+"<br/>")
+        // document.write("color of the car is "+color)
+
+
+        // const skill={skill1:"frontend",skill2:"backend",skill3:"database"}
+        // const{skill1,skill2,skill3}=skill;
+        // document.write(skill1)
+
+        // //5.Spread operators 
+        // const fruit1=['apple','banana','kiwi']
+        // const fruit2=['mango','papaya','cherry']
+        // fruit= fruit1.concat(fruit2)
+        // console.log(fruit)
+        // const fruit3=['guava','orange',...fruit1]
+        // console.log(fruit3)
+
+        // const car={name:"bmw",price:345678,color:"red"}
+        // const manufacture={...car,area:"hyd"}
+        // console.log(manufacture)
+
+
+        // 6.promises
+       /* 6.1 synchronous programming
+        withour error
+        console.log("a");
+        console.log("b");
+        console.log("c");
+
+        //with error 
+         console.log("a");
+        con.log("b");
+        console.log("c");*/
+
+       /* 6.2 Asynchronous programming
+        console.log("a");
+        setTimeout(()=>{console.log("b")},5000)
+         console.log("c")*/
+
+        /*promise have two methods 
+        1. resolve()->handle success
+        2.reject()->handles rejection
+
+        .then()->handle resolve
+        .catch()->handle reject
+        .finally()->always executes
+        */
+
+        /*const promise=new Promise((resolve,reject)=>{
+            const success=false
+            if(success){
+                console.log("data fetches successfully")
+            }
+            else{
+                console.log("data fails to fetch")
+            }
+            })
+            promise
+                .then(res=>console.log(res))
+                .catch(err=>console.log(err))
+                .finally(()=>console.log("code completed"))
+        */
+
+        const eligibility=new Promise((resolve,reject)=>{
+            let age=16
+            if(age>18){
+                console.log("eligiblie for vote")
+            }
+            else{
+                console.log("not eligible for vote")
+            }
+        })
+        eligibility
+            .then(res=>(console.log(res)))
+            .catch(err=>(console.log(err)))
+            .finally(()=>console.log("code completed"))
+
+
+    </script>
+</body>
+</html>
