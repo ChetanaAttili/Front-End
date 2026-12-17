@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <script>
+        function getdata(){
+            return new Promise((resolve,reject)=>{
+                setTimeout(()=>{
+                    resolve("data fetched successfully....")
+                },2000)
+            })
+        }
+
+           async function res(){
+                console.log("loading.....")
+                const data=await getdata()
+                console.log(data)
+                console.log("completed...")
+            }
+            res()
+        
+    </script> -->
+    
+    <!-- <script>
+        function getdetails(){
+            return new Promise((resolve,reject)=>{
+                setTimeout(()=>{
+                    // resolve({name:"BMW",color:"black",price:"i don't know"})
+                    resolve(["apple","banana","cherry"])
+                },2000)
+            })
+        }
+        async function res(){
+            console.log("loading....")
+            const data=await getdetails()
+            console.log("details:",data)
+            console.log("completed.")
+
+        }
+        res()
+    </script> -->
+
+    <script>
+        function get_task1(){
+            return new Promise((resolve,reject)=>{
+                setTimeout(()=>{
+                    resolve("task1 completed")
+                },2000)
+            })
+        }
+        function get_task2(){
+            return new Promise((resolve,reject)=>{
+                setTimeout(()=>{
+                    resolve("task2 completed")
+                },3000)
+            })
+        }
+        function get_task3(){
+            return new Promise((resolve,reject)=>{
+                setTimeout(()=>{
+                    resolve("task3 completed")
+                },4000)
+            })
+        }
+         async function display(){
+            console.log("loading...")
+            const data1=await get_task1();
+            console.log(data1);
+            const data2=await get_task2();
+            console.log(data2);
+            const data3=await get_task3();
+            console.log(data3);
+            console.log("completed...")
+        }
+        display()
+    </script>
+</body>
+</html>
