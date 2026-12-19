@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA - Registration</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #050505;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    overflow-x: hidden;
+}
+
+/* Background design */
+.background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.shape {
+    position: absolute;
+    width: 78%;
+    height: 65%;
+    left: 11%;
+    top: 24%;
+    border-radius: 35px;
+    transform: rotate(-8deg) skew(-8deg);
+}
+
+.shape.one {
+    background: linear-gradient(130deg, #4b00df, #075bff);
+    top: 24%;
+}
+
+.shape.two {
+    background: linear-gradient(130deg, #075bff, #00b8ed);
+    top: 35%;
+    left: 14%;
+    opacity: .9;
+}
+
+.shape.three {
+    background: linear-gradient(130deg, #2836ee, #009eea);
+    top: 45%;
+    left: 17%;
+    opacity: .8;
+}
+
+/* Main card */
+.container {
+    width: 100%;
+    max-width: 850px;
+    background: #ffffff;
+    border-radius: 23px;
+    padding: 35px 48px;
+    box-shadow: 0 0 45px rgba(255,255,255,.12);
+    animation: appear .7s ease;
+    position: relative;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Logo */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.logo-icon {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 29px;
+    font-weight: 700;
+    background: linear-gradient(135deg, #087be8, #a000d9);
+    color: white;
+}
+
+.logo h3 {
+    font-size: 20px;
+    color: #111;
+}
+
+.logo p {
+    font-size: 11px;
+    color: #777;
+}
+
+h1 {
+    font-size: 32px;
+    color: #333;
+    margin: 10px 0 28px;
+}
+
+/* Form layout */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px 22px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1.5px solid #c9c9c9;
+    background: #fff;
+    outline: none;
+    font-size: 13px;
+    color: #333;
+    transition: .25s;
+    border-radius: 2px;
+}
+
+input, select {
+    height: 42px;
+}
+
+textarea {
+    height: 75px;
+    resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #6b00e8;
+    box-shadow: 0 0 5px rgba(107,0,232,.2);
+}
+
+.error {
+    color: #e53950;
+    font-size: 10px;
+    min-height: 14px;
+    margin-top: 3px;
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 60px;
+}
+
+.show-btn {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    border: none;
+    background: transparent;
+    color: #5b00d9;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Buttons */
+.button-area {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 27px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.main-btn {
+    background: linear-gradient(110deg, #6100e8, #b000d9);
+    color: white;
+    padding: 11px 38px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: 600;
+    min-width: 135px;
+}
+
+.main-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(112,0,220,.3);
+}
+
+.reset-btn {
+    background: #eeeeee;
+    color: #333;
+    padding: 11px 25px;
+    border-radius: 30px;
+    font-size: 13px;
+}
+
+.reset-btn:hover {
+    background: #ddd;
+}
+
+.switch-text {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 12px;
+    color: #555;
+}
+
+.switch-text a {
+    color: #7500db;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.switch-text a:hover {
+    text-decoration: underline;
+}
+
+/* Login and success */
+.hidden {
+    display: none !important;
+}
+
+.success-content {
+    text-align: center;
+    padding: 45px 10px;
+}
+
+.success-icon {
+    font-size: 55px;
+    color: #19a66a;
+    margin-bottom: 12px;
+}
+
+.success-content h1 {
+    color: #222;
+    margin-bottom: 12px;
+}
+
+.success-content p {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* Responsive design */
+@media (max-width: 800px) {
+    body {
+        padding: 18px;
+        align-items: flex-start;
+    }
+
+    .container {
+        max-width: 650px;
+        padding: 30px;
+        margin: auto;
+    }
+
+    .shape {
+        width: 100%;
+        left: 0;
+    }
+}
+
+@media (max-width: 550px) {
+    body {
+        padding: 12px;
+    }
+
+    .container {
+        padding: 25px 20px;
+        border-radius: 16px;
+    }
+
+    h1 {
+        font-size: 25px;
+        margin-bottom: 22px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .logo h3 {
+        font-size: 18px;
+    }
+
+    .button-area {
+        flex-wrap: wrap;
+    }
+
+    .main-btn {
+        min-width: 120px;
+    }
+}
+
+@media (max-width: 350px) {
+    .container {
+        padding: 20px 14px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .button-area {
+        gap: 8px;
+    }
+
+    .main-btn, .reset-btn {
+        padding: 10px 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="shape one"></div>
+    <div class="shape two"></div>
+    <div class="shape three"></div>
+</div>
+
+<!-- REGISTRATION PAGE -->
+<div class="container" id="registerPage">
+
+    <div class="logo">
+        <div class="logo-icon">N</div>
+        <div>
+            <h3>NOVA</h3>
+            <p>Explore the Future of Technology</p>
+        </div>
+    </div>
+
+    <h1>Registration Form</h1>
+
+    <form id="registerForm" novalidate>
+        <div class="form-grid">
+
+            <div class="field">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter username">
+                <span class="error" id="usernameError"></span>
+            </div>
+
+            <div class="field">
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter email">
+                <span class="error" id="emailError"></span>
+            </div>
+
+            <div class="field">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" maxlength="10" placeholder="Enter phone number">
+                <span class="error" id="phoneError"></span>
+            </div>
+
+            <div class="field">
+                <label for="dob">Date of Birth</label>
+                <input type="date" id="dob">
+                <span class="error" id="dobError"></span>
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <div class="password-box">
+                    <input type="password" id="password" placeholder="Create password">
+                    <button type="button" class="show-btn" onclick="togglePassword('password',this)">Show</button>
+                </div>
+                <span class="error" id="passwordError"></span>
+            </div>
+
+            <div class="field">
+                <label for="gender">Gender</label>
+                <select id="gender">
+                    <option value="">Select Gender</option>
+                    <option>Female</option>
+                    <option>Male</option>
+                    <option>Other</option>
+                    <option>Prefer not to say</option>
+                </select>
+                <span class="error" id="genderError"></span>
+            </div>
+
+            <div class="field full">
+                <label for="address">Address</label>
+                <textarea id="address" placeholder="Enter your address"></textarea>
+                <span class="error" id="addressError"></span>
+            </div>
+
+        </div>
+
+        <div class="button-area">
+            <button type="submit" class="main-btn">Register Now</button>
+            <button type="reset" class="reset-btn">Reset</button>
+        </div>
+
+        <p class="switch-text">
+            Already have an account?
+            <a onclick="showLogin()">Login</a>
+        </p>
+    </form>
+</div>
+
+<!-- LOGIN PAGE -->
+<div class="container hidden" id="loginPage">
+
+    <div class="logo">
+        <div class="logo-icon">N</div>
+        <div>
+            <h3>NOVA</h3>
+            <p>Explore the Future of Technology</p>
+        </div>
+    </div>
+
+    <h1>Login Form</h1>
+
+    <form id="loginForm" novalidate>
+        <div class="form-grid">
+
+            <div class="field full">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" placeholder="Enter registered email">
+                <span class="error" id="loginEmailError"></span>
+            </div>
+
+            <div class="field full">
+                <label for="loginPassword">Password</label>
+                <div class="password-box">
+                    <input type="password" id="loginPassword" placeholder="Enter password">
+                    <button type="button" class="show-btn" onclick="togglePassword('loginPassword',this)">Show</button>
+                </div>
+                <span class="error" id="loginPasswordError"></span>
+            </div>
+
+        </div>
+
+        <div class="button-area">
+            <button type="submit" class="main-btn">Login</button>
+            <button type="reset" class="reset-btn">Reset</button>
+        </div>
+
+        <p class="switch-text">
+            Don't have an account?
+            <a onclick="showRegister()">Register</a>
+        </p>
+    </form>
+</div>
+
+<!-- SUCCESS PAGE -->
+<div class="container hidden" id="successPage">
+    <div class="success-content">
+        <div class="success-icon">✓</div>
+        <h1>Login Successful!</h1>
+        <p id="welcomeMessage">Welcome to NOVA.</p>
+        <button class="main-btn" onclick="backToRegister()">Back to Registration</button>
+    </div>
+</div>
+
+<script>
+let registeredUser = null;
+
+const today = new Date();
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+document.getElementById("dob").max = localToday;
+
+function showPage(pageId) {
+    document.getElementById("registerPage").classList.add("hidden");
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("successPage").classList.add("hidden");
+
+    document.getElementById(pageId).classList.remove("hidden");
+}
+
+function showLogin() {
+    showPage("loginPage");
+    document.getElementById("loginEmail").value =
+        document.getElementById("email").value;
+}
+
+function showRegister() {
+    showPage("registerPage");
+}
+
+function togglePassword(id, button) {
+    const field = document.getElementById(id);
+
+    if (field.type === "password") {
+        field.type = "text";
+        button.textContent = "Hide";
+    } else {
+        field.type = "password";
+        button.textContent = "Show";
+    }
+}
+
+function setError(id, message) {
+    document.getElementById(id + "Error").textContent = message;
+}
+
+function clearErrors(formId) {
+    document.querySelectorAll("#" + formId + " .error").forEach(error => {
+        error.textContent = "";
+    });
+}
+
+// Allow only digits in phone number
+document.getElementById("phone").addEventListener("input", function() {
+    this.value = this.value.replace(/\D/g, "").slice(0, 10);
+});
+
+// Registration validation
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    clearErrors("registerForm");
+
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const dob = document.getElementById("dob").value;
+    const password = document.getElementById("password").value;
+    const gender = document.getElementById("gender").value;
+    const address = document.getElementById("address").value.trim();
+
+    let valid = true;
+
+    if (username.length < 3) {
+        setError("username", "Username must contain at least 3 characters.");
+        valid = false;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setError("email", "Enter a valid email address.");
+        valid = false;
+    }
+
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+        setError("phone", "Enter a valid 10-digit number starting with 6-9.");
+        valid = false;
+    }
+
+    if (!dob || dob >= localToday) {
+        setError("dob", "Select a valid date of birth in the past.");
+        valid = false;
+    }
+
+    const passwordPattern =
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+    if (!passwordPattern.test(password)) {
+        setError("password", "Use 8+ characters with uppercase, lowercase, number and special character.");
+        valid = false;
+    }
+
+    if (!gender) {
+        setError("gender", "Please select your gender.");
+        valid = false;
+    }
+
+    if (address.length < 10) {
+        setError("address", "Address must contain at least 10 characters.");
+        valid = false;
+    }
+
+    if (!valid) return;
+
+    registeredUser = {
+        username,
+        email,
+        phone,
+        dob,
+        password,
+        gender,
+        address
+    };
+
+    document.getElementById("loginEmail").value = email;
+    document.getElementById("loginPassword").value = "";
+
+    alert("Registration successful! Please login.");
+    showPage("loginPage");
+});
+
+// Login validation
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    clearErrors("loginForm");
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    let valid = true;
+
+    if (!email) {
+        setError("loginEmail", "Email is required.");
+        valid = false;
+    }
+
+    if (!password) {
+        setError("loginPassword", "Password is required.");
+        valid = false;
+    }
+
+    if (!valid) return;
+
+    if (!registeredUser) {
+        setError("loginEmail", "Please register first.");
+        return;
+    }
+
+    if (
+        email !== registeredUser.email ||
+        password !== registeredUser.password
+    ) {
+        setError("loginPassword", "Invalid email or password.");
+        return;
+    }
+
+    document.getElementById("welcomeMessage").textContent =
+        "Welcome, " + registeredUser.username + "! You have successfully logged in.";
+
+    showPage("successPage");
+});
+
+document.getElementById("registerForm").addEventListener("reset", function() {
+    setTimeout(() => clearErrors("registerForm"), 0);
+});
+
+document.getElementById("loginForm").addEventListener("reset", function() {
+    setTimeout(() => clearErrors("loginForm"), 0);
+});
+
+function backToRegister() {
+    registeredUser = null;
+    document.getElementById("registerForm").reset();
+    document.getElementById("loginForm").reset();
+    clearErrors("registerForm");
+    clearErrors("loginForm");
+    showPage("registerPage");
+}
+</script>
+
+</body>
+</html>

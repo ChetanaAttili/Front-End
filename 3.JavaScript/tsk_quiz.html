@@ -1,0 +1,1169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA | Registration</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #e3f2fd, #dbeafe, #eef6ff, #e8eafc);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    overflow: hidden;
+    color: #263b58;
+}
+
+/* BACKGROUND DECORATIONS */
+
+.cartoon-decor {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.sticker {
+    position: absolute;
+    font-size: 38px;
+    animation: float 5s ease-in-out infinite;
+    filter: drop-shadow(0 5px 8px #477bb330);
+}
+
+.sticker1 { top: 6%; left: 5%; }
+.sticker2 { top: 15%; right: 6%; animation-delay: 1s; }
+.sticker3 { bottom: 9%; left: 7%; animation-delay: 2s; }
+.sticker4 { bottom: 8%; right: 6%; animation-delay: 1.5s; }
+.sticker5 { top: 48%; left: 2%; animation-delay: .5s; }
+.sticker6 { top: 5%; right: 35%; animation-delay: 2s; }
+.sticker7 { bottom: 43%; right: 2%; animation-delay: 1s; }
+.sticker8 { bottom: 4%; left: 45%; animation-delay: 2.5s; }
+.sticker9 { top: 25%; left: 12%; animation-delay: 1.2s; }
+.sticker10 { bottom: 25%; right: 12%; animation-delay: .8s; }
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+    50% {
+        transform: translateY(-16px) rotate(6deg);
+    }
+}
+
+/* MAIN LAYOUT */
+
+.page-layout {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1200px;
+    height: calc(100vh - 30px);
+    max-height: 850px;
+    display: flex;
+    overflow: hidden;
+    border-radius: 25px;
+    box-shadow: 0 25px 70px rgba(47, 85, 135, .17);
+    animation: appear .8s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* LEFT TECHNOLOGY IMAGE */
+
+.tech-section {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(17, 43, 75, .08),
+            rgba(17, 43, 75, .88)
+        ),
+        url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=85");
+
+    background-size: cover;
+    background-position: center;
+    border-radius: 25px 0 0 25px;
+}
+
+.tech-overlay {
+    padding: 38px;
+    width: 100%;
+}
+
+.tech-tag {
+    display: inline-block;
+    background: rgba(219, 239, 255, .18);
+    border: 1px solid rgba(219, 239, 255, .45);
+    color: #dceeff;
+    padding: 9px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(8px);
+}
+
+.tech-overlay h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(30px, 3.3vw, 45px);
+    line-height: 1.2;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.tech-overlay p {
+    color: #e1efff;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 430px;
+    margin-bottom: 20px;
+}
+
+.tech-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.tech-skills span {
+    padding: 8px 13px;
+    border-radius: 8px;
+    background: rgba(219, 239, 255, .16);
+    border: 1px solid rgba(219, 239, 255, .3);
+    font-size: 11px;
+    color: white;
+    backdrop-filter: blur(8px);
+}
+
+/* RIGHT FORM CONTAINER */
+
+.container {
+    flex: 1;
+    max-width: 590px;
+    min-width: 0;
+    min-height: 0;
+    padding: 20px 30px;
+    background: #fbfdff;
+    border-radius: 0 25px 25px 0;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+
+.container::-webkit-scrollbar {
+    display: none;
+}
+
+/* HEADING */
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 29px;
+    font-weight: 800;
+    color: #3978bd;
+    letter-spacing: 2px;
+    margin-bottom: 2px;
+}
+
+.subtitle {
+    color: #829bb9;
+    font-size: 11px;
+    margin-bottom: 13px;
+}
+
+h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+    color: #263f60;
+    margin-bottom: 4px;
+}
+
+.description {
+    color: #829bb9;
+    font-size: 11px;
+    margin-bottom: 13px;
+}
+
+/* FORM FIELDS */
+
+.form-group {
+    margin-bottom: 8px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #385777;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #d8e6f5;
+    border-radius: 9px;
+    outline: none;
+    background: #f1f7fd;
+    color: #263b58;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    transition: all .3s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #9aacc1;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #6ca4dc;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(108, 164, 220, .14);
+    transform: translateY(-1px);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 48px;
+}
+
+.error {
+    display: block;
+    color: #df5e68;
+    font-size: 10px;
+    margin-top: 3px;
+    min-height: 11px;
+}
+
+/* PASSWORD */
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 60px;
+}
+
+.toggle-password {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #3978bd;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    user-select: none;
+}
+
+/* GENDER */
+
+.gender-options {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.gender-options label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.gender-options input {
+    width: auto;
+    accent-color: #548fc8;
+}
+
+/* BUTTONS */
+
+.button-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 10px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all .3s ease;
+}
+
+.primary-btn {
+    width: 65%;
+    padding: 9px 12px;
+    font-size: 11px;
+    color: white;
+    background: linear-gradient(135deg, #4389ca, #79b5e8);
+    box-shadow: 0 5px 13px rgba(67, 137, 202, .2);
+}
+
+.primary-btn:hover {
+    background: linear-gradient(135deg, #286eae, #559bd7);
+    transform: translateY(-3px);
+    box-shadow: 0 9px 20px rgba(67, 137, 202, .3);
+}
+
+.reset-btn {
+    background: #e7f0fa;
+    color: #547da5;
+    padding: 9px 16px;
+    font-size: 11px;
+}
+
+.reset-btn:hover {
+    background: #d5e6f8;
+    transform: translateY(-2px);
+}
+
+/* LOGIN / REGISTER LINKS */
+
+.switch-text {
+    text-align: center;
+    margin-top: 17px;
+    font-size: 11px;
+    color: #829bb9;
+}
+
+.switch-link {
+    color: #3978bd;
+    font-weight: 800;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.switch-link:hover {
+    color: #20588f;
+    text-decoration: underline;
+}
+
+/* HIDDEN PAGE */
+
+.hidden {
+    display: none;
+}
+
+.login-note {
+    color: #829bb9;
+    font-size: 11px;
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* SUCCESS PAGE */
+
+.success-content {
+    text-align: center;
+    padding: 40px 10px;
+}
+
+.success-icon {
+    width: 78px;
+    height: 78px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #e5f2ff;
+    border: 2px solid #83b7e6;
+    color: #3978bd;
+    font-size: 38px;
+    animation: pop .5s ease;
+}
+
+@keyframes pop {
+    0% { transform: scale(.5); opacity: 0; }
+    70% { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.success-content h2 {
+    color: #3978bd;
+    margin-bottom: 12px;
+}
+
+.success-content p {
+    color: #829bb9;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.back-btn {
+    width: 100%;
+    margin-top: 25px;
+    background: linear-gradient(135deg, #4389ca, #79b5e8);
+    color: white;
+}
+
+.back-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px #4389ca45;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 1000px) and (min-width: 801px) {
+    .tech-overlay {
+        padding: 25px;
+    }
+
+    .tech-overlay h1 {
+        font-size: 34px;
+    }
+
+    .container {
+        padding: 18px 22px;
+    }
+}
+
+/* SHORT DESKTOP SCREENS */
+
+@media (max-height: 750px) and (min-width: 801px) {
+    .container {
+        padding: 12px 25px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .subtitle,
+    .description {
+        margin-bottom: 8px;
+    }
+
+    .form-group {
+        margin-bottom: 5px;
+    }
+
+    input,
+    textarea {
+        padding: 7px 10px;
+    }
+
+    textarea {
+        min-height: 38px;
+    }
+
+    .button-group {
+        margin-top: 7px;
+    }
+
+    .switch-text {
+        margin-top: 10px;
+    }
+}
+
+/* MOBILE AND SMALL TABLETS */
+
+@media (max-width: 800px) {
+    body {
+        height: auto;
+        min-height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+        padding: 12px;
+    }
+
+    .page-layout {
+        height: auto;
+        max-height: none;
+        flex-direction: column;
+        overflow: hidden;
+        border-radius: 20px;
+    }
+
+    .tech-section {
+        flex: none;
+        min-height: 280px;
+        border-radius: 20px 20px 0 0;
+        background-position: center;
+    }
+
+    .tech-overlay {
+        padding: 25px;
+    }
+
+    .tech-overlay h1 {
+        font-size: 30px;
+    }
+
+    .container {
+        flex: none;
+        width: 100%;
+        max-width: none;
+        border-radius: 0 0 20px 20px;
+        overflow: visible;
+        padding: 22px;
+    }
+
+    .sticker {
+        font-size: 25px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+    body {
+        padding: 8px;
+    }
+
+    .tech-section {
+        min-height: 240px;
+    }
+
+    .tech-overlay {
+        padding: 20px;
+    }
+
+    .tech-overlay h1 {
+        font-size: 27px;
+    }
+
+    .tech-overlay p {
+        font-size: 12px;
+    }
+
+    .container {
+        padding: 20px 16px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .button-group {
+        flex-wrap: wrap;
+    }
+
+    .primary-btn {
+        width: auto;
+        min-width: 120px;
+    }
+
+    .gender-options {
+        gap: 13px;
+    }
+}
+
+/* VERY SMALL SCREENS */
+
+@media (max-width: 350px) {
+    .tech-overlay h1 {
+        font-size: 23px;
+    }
+
+    .tech-skills {
+        gap: 5px;
+    }
+
+    .tech-skills span {
+        padding: 6px 9px;
+    }
+
+    .container {
+        padding: 18px 12px;
+    }
+
+    .gender-options {
+        gap: 9px;
+    }
+}
+
+/* ACCESSIBILITY: REDUCE MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CARTOON DECORATIONS -->
+
+<div class="cartoon-decor">
+    <span class="sticker sticker1">🚀</span>
+    <span class="sticker sticker2">🌈</span>
+    <span class="sticker sticker3">⭐</span>
+    <span class="sticker sticker4">🪐</span>
+    <span class="sticker sticker5">💻</span>
+    <span class="sticker sticker6">☁️</span>
+    <span class="sticker sticker7">✨</span>
+    <span class="sticker sticker8">👾</span>
+    <span class="sticker sticker9">🦋</span>
+    <span class="sticker sticker10">🌸</span>
+</div>
+
+<div class="page-layout">
+
+    <!-- LEFT TECHNOLOGY IMAGE -->
+
+    <div class="tech-section">
+
+        <div class="tech-overlay">
+
+            <span class="tech-tag">WELCOME TO NOVA</span>
+
+            <h1>
+                Explore the<br>
+                Future of Technology.
+            </h1>
+
+            <p>
+                Connect, innovate and create your digital journey
+                with the power of technology. Build your skills
+                and discover endless possibilities.
+            </p>
+
+            <div class="tech-skills">
+                <span>HTML</span>
+                <span>CSS</span>
+                <span>JavaScript</span>
+                <span>Java</span>
+                <span>SQL</span>
+                <span>React</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- RIGHT FORM SECTION -->
+
+    <div class="container">
+
+        <div class="logo">NOVA.</div>
+
+        <p class="subtitle">
+            Your digital journey starts here.
+        </p>
+
+        <!-- REGISTRATION PAGE -->
+
+        <div id="registerPage">
+
+            <h2>Create Account</h2>
+
+            <p class="description">
+                Fill in your details to register.
+            </p>
+
+            <form id="registerForm" novalidate>
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username"
+                           placeholder="Enter your username">
+                    <span class="error" id="usernameError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                           placeholder="example@gmail.com">
+                    <span class="error" id="emailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone"
+                           placeholder="Enter 10-digit mobile number"
+                           maxlength="10">
+                    <span class="error" id="phoneError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="password-box">
+                        <input type="password" id="password"
+                               placeholder="Create a strong password">
+
+                        <span class="toggle-password"
+                              onclick="togglePassword('password', this)">
+                            Show
+                        </span>
+                    </div>
+
+                    <span class="error" id="passwordError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob">
+                    <span class="error" id="dobError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+
+                    <div class="gender-options">
+                        <label>
+                            <input type="radio" name="gender" value="Male">
+                            Male
+                        </label>
+
+                        <label>
+                            <input type="radio" name="gender" value="Female">
+                            Female
+                        </label>
+
+                        <label>
+                            <input type="radio" name="gender" value="Other">
+                            Other
+                        </label>
+                    </div>
+
+                    <span class="error" id="genderError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Address</label>
+                    <textarea id="address"
+                              placeholder="Enter your complete address"></textarea>
+                    <span class="error" id="addressError"></span>
+                </div>
+
+                <div class="button-group">
+
+                    <button type="submit" class="primary-btn">
+                        Register Now
+                    </button>
+
+                    <button type="reset" class="reset-btn">
+                        Reset
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p class="switch-text">
+                Already have an account?
+                <a href="#" class="switch-link" onclick="showLogin(); return false;">
+                    Login
+                </a>
+            </p>
+
+        </div>
+
+        <!-- LOGIN PAGE -->
+
+        <div id="loginPage" class="hidden">
+
+            <h2>Welcome Back!</h2>
+
+            <p class="description">
+                Enter your details to access your account.
+            </p>
+
+            <form id="loginForm" novalidate>
+
+                <div class="form-group">
+                    <label for="loginEmail">Email Address</label>
+                    <input type="email" id="loginEmail"
+                           placeholder="Enter your email">
+                    <span class="error" id="loginEmailError"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+
+                    <div class="password-box">
+                        <input type="password" id="loginPassword"
+                               placeholder="Enter your password">
+
+                        <span class="toggle-password"
+                              onclick="togglePassword('loginPassword', this)">
+                            Show
+                        </span>
+                    </div>
+
+                    <span class="error" id="loginPasswordError"></span>
+                </div>
+
+                <div class="button-group">
+
+                    <button type="submit" class="primary-btn">
+                        Login
+                    </button>
+
+                    <button type="reset" class="reset-btn">
+                        Reset
+                    </button>
+
+                </div>
+
+            </form>
+
+            <p class="switch-text">
+                Don't have an account?
+                <a href="#" class="switch-link" onclick="showRegister(); return false;">
+                    Register
+                </a>
+            </p>
+
+        </div>
+
+        <!-- SUCCESS PAGE -->
+
+        <div id="successPage" class="hidden">
+
+            <div class="success-content">
+
+                <div class="success-icon">✓</div>
+
+                <h2>Login Successful!</h2>
+
+                <p>
+                    Welcome to NOVA,
+                    <strong id="welcomeName"></strong>!
+
+                    <br><br>
+
+                    You have successfully logged in.
+                    Your digital journey begins now.
+                </p>
+
+                <button class="back-btn" onclick="backToRegistration()">
+                    Back to Registration
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+/* TEMPORARY USER DATA */
+
+let registeredUser = null;
+
+/* DATE OF BIRTH LIMIT */
+
+const dobInput = document.getElementById("dob");
+
+const now = new Date();
+
+const localToday =
+    now.getFullYear() + "-" +
+    String(now.getMonth() + 1).padStart(2, "0") + "-" +
+    String(now.getDate()).padStart(2, "0");
+
+dobInput.max = localToday;
+
+/* PAGE SWITCHING */
+
+function showLogin() {
+
+    clearErrors();
+
+    document.getElementById("registerPage").classList.add("hidden");
+    document.getElementById("loginPage").classList.remove("hidden");
+
+    if (registeredUser) {
+        document.getElementById("loginEmail").value =
+            registeredUser.email;
+    }
+
+    resetPasswordVisibility();
+}
+
+function showRegister() {
+
+    clearErrors();
+
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("registerPage").classList.remove("hidden");
+
+    resetPasswordVisibility();
+}
+
+/* PASSWORD SHOW / HIDE */
+
+function togglePassword(id, element) {
+
+    const input = document.getElementById(id);
+
+    if (input.type === "password") {
+        input.type = "text";
+        element.textContent = "Hide";
+    } else {
+        input.type = "password";
+        element.textContent = "Show";
+    }
+
+}
+
+function resetPasswordVisibility() {
+
+    document.querySelectorAll(".password-box input").forEach(input => {
+        input.type = "password";
+    });
+
+    document.querySelectorAll(".toggle-password").forEach(element => {
+        element.textContent = "Show";
+    });
+
+}
+
+/* CLEAR ERRORS */
+
+function clearErrors() {
+
+    document.querySelectorAll(".error").forEach(error => {
+        error.textContent = "";
+    });
+
+}
+
+function showError(id, message) {
+    document.getElementById(id).textContent = message;
+}
+
+/* PHONE NUMBER INPUT */
+
+document.getElementById("phone").addEventListener("input", function() {
+
+    this.value = this.value.replace(/\D/g, "").slice(0, 10);
+
+});
+
+/* REGISTRATION VALIDATION */
+
+document.getElementById("registerForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    clearErrors();
+
+    let valid = true;
+
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const password = document.getElementById("password").value;
+    const dob = document.getElementById("dob").value;
+    const address = document.getElementById("address").value.trim();
+
+    const gender = document.querySelector('input[name="gender"]:checked');
+
+    if (username.length < 3) {
+        showError("usernameError",
+            "Username must contain at least 3 characters.");
+        valid = false;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showError("emailError", "Enter a valid email address.");
+        valid = false;
+    }
+
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+        showError("phoneError",
+            "Enter a valid 10-digit mobile number starting with 6-9.");
+        valid = false;
+    }
+
+    if (!/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/.test(password)) {
+        showError("passwordError",
+            "Use 8+ characters with uppercase, lowercase, number and special character (@$!%*?&).");
+        valid = false;
+    }
+
+    if (!dob) {
+        showError("dobError", "Please select your date of birth.");
+        valid = false;
+    } else if (dob >= localToday) {
+        showError("dobError", "Date of birth must be in the past.");
+        valid = false;
+    }
+
+    if (!gender) {
+        showError("genderError", "Please select your gender.");
+        valid = false;
+    }
+
+    if (address.length < 10) {
+        showError("addressError",
+            "Address must contain at least 10 characters.");
+        valid = false;
+    }
+
+    if (valid) {
+
+        registeredUser = {
+            username,
+            email,
+            phone,
+            password,
+            dob,
+            gender: gender.value,
+            address
+        };
+
+        document.getElementById("loginEmail").value = email;
+
+        showLogin();
+
+    }
+
+});
+
+/* REGISTRATION RESET */
+
+document.getElementById("registerForm").addEventListener("reset", function() {
+
+    setTimeout(() => {
+        clearErrors();
+        resetPasswordVisibility();
+    }, 0);
+
+});
+
+/* LOGIN VALIDATION */
+
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    clearErrors();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    let valid = true;
+
+    if (email === "") {
+        showError("loginEmailError", "Please enter your email.");
+        valid = false;
+    }
+
+    if (password === "") {
+        showError("loginPasswordError", "Please enter your password.");
+        valid = false;
+    }
+
+    if (!valid) return;
+
+    if (
+        registeredUser &&
+        email === registeredUser.email &&
+        password === registeredUser.password
+    ) {
+
+        document.getElementById("loginPage").classList.add("hidden");
+        document.getElementById("successPage").classList.remove("hidden");
+
+        document.getElementById("welcomeName").textContent =
+            registeredUser.username;
+
+        resetPasswordVisibility();
+
+    } else {
+
+        showError("loginPasswordError",
+            "Incorrect email or password. Please try again.");
+
+    }
+
+});
+
+/* LOGIN RESET */
+
+document.getElementById("loginForm").addEventListener("reset", function() {
+
+    setTimeout(() => {
+        clearErrors();
+        resetPasswordVisibility();
+    }, 0);
+
+});
+
+/* BACK TO REGISTRATION */
+
+function backToRegistration() {
+
+    document.getElementById("successPage").classList.add("hidden");
+    document.getElementById("registerPage").classList.remove("hidden");
+
+    document.getElementById("registerForm").reset();
+    document.getElementById("loginForm").reset();
+
+    registeredUser = null;
+
+    clearErrors();
+    resetPasswordVisibility();
+
+}
+
+</script>
+
+</body>
+</html>

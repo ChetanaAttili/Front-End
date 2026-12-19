@@ -1,0 +1,982 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA | Registration</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    background: #f7f4f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    overflow-x: hidden;
+}
+
+/* Background decoration */
+.background-shape {
+    position: fixed;
+    width: 75%;
+    height: 70%;
+    background: #dda044;
+    border-radius: 45% 5% 5% 45%;
+    right: -8%;
+    top: 15%;
+    z-index: -1;
+    transform: rotate(-5deg);
+}
+
+.background-shape::before {
+    content: "";
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    background: #e9b765;
+    border-radius: 50%;
+    left: -100px;
+    bottom: -90px;
+    opacity: .5;
+}
+
+/* Main layout */
+.main-card {
+    width: 100%;
+    max-width: 1100px;
+    min-height: 650px;
+    background: #fbf8ff;
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(52, 36, 20, .16);
+    animation: slideUp .7s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Form side */
+.form-section {
+    padding: 32px 42px;
+    background: #fff;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7753c9, #d05bb0);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.logo h3 {
+    color: #24202c;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.logo p {
+    font-size: 10px;
+    color: #888;
+}
+
+.form-heading {
+    margin-bottom: 22px;
+}
+
+.form-heading h1 {
+    font-size: 28px;
+    color: #292333;
+    line-height: 1.3;
+}
+
+.form-heading p {
+    font-size: 12px;
+    color: #89818f;
+    margin-top: 5px;
+}
+
+/* Form fields */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px 17px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 11px;
+    color: #403847;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+input, select, textarea {
+    width: 100%;
+    border: 1px solid #ded9e6;
+    background: #faf9fc;
+    border-radius: 5px;
+    outline: none;
+    padding: 10px 11px;
+    font-size: 12px;
+    color: #37313e;
+    transition: .25s;
+}
+
+input, select {
+    height: 39px;
+}
+
+textarea {
+    height: 65px;
+    resize: vertical;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: #9565cb;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(149,101,203,.10);
+}
+
+input::placeholder, textarea::placeholder {
+    color: #aaa3b0;
+}
+
+.error {
+    color: #d94b61;
+    font-size: 9px;
+    min-height: 12px;
+    margin-top: 3px;
+}
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 48px;
+}
+
+.show-btn {
+    position: absolute;
+    right: 9px;
+    top: 10px;
+    border: none;
+    background: transparent;
+    color: #8751b6;
+    font-size: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Buttons */
+.button-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.main-btn {
+    border: none;
+    background: linear-gradient(110deg, #7040bd, #bd4caa);
+    color: white;
+    border-radius: 5px;
+    padding: 10px 27px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.main-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(112,64,189,.25);
+}
+
+.reset-btn {
+    border: 1px solid #ded6e6;
+    background: #f7f3fa;
+    color: #655a70;
+    border-radius: 5px;
+    padding: 9px 23px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.reset-btn:hover {
+    background: #eee7f5;
+}
+
+.switch-text {
+    text-align: center;
+    font-size: 11px;
+    color: #817987;
+    margin-top: 16px;
+}
+
+.switch-text a {
+    color: #8a4db7;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.switch-text a:hover {
+    text-decoration: underline;
+}
+
+/* Right visual section */
+.visual-section {
+    position: relative;
+    background: linear-gradient(145deg, #eee5f7, #f8eafa);
+    padding: 40px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.visual-section::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: #e8d3f0;
+    top: -100px;
+    right: -100px;
+}
+
+.visual-section::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: #e6c5e6;
+    bottom: -90px;
+    left: -75px;
+}
+
+.visual-content {
+    position: relative;
+    z-index: 1;
+}
+
+.visual-tag {
+    display: inline-block;
+    background: #fff;
+    color: #8851b1;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 20px;
+    margin-bottom: 18px;
+}
+
+.visual-content h2 {
+    font-size: 31px;
+    line-height: 1.3;
+    color: #30253b;
+    margin-bottom: 12px;
+}
+
+.visual-content p {
+    color: #756b7d;
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.visual-image {
+    width: 100%;
+    height: 270px;
+    object-fit: cover;
+    border-radius: 9px;
+    box-shadow: 0 10px 25px rgba(55,30,70,.15);
+}
+
+.visual-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+    color: #76647f;
+    font-size: 10px;
+}
+
+.visual-dots {
+    display: flex;
+    gap: 5px;
+}
+
+.visual-dots span {
+    height: 7px;
+    width: 7px;
+    border-radius: 50%;
+    background: #c7a9d7;
+}
+
+.visual-dots span:first-child {
+    background: #8c4db6;
+}
+
+/* Success page */
+.hidden {
+    display: none !important;
+}
+
+.success-content {
+    grid-column: 1 / -1;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 35px;
+}
+
+.success-icon {
+    height: 75px;
+    width: 75px;
+    background: #e7f7ee;
+    color: #24a36a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.success-content h1 {
+    font-size: 28px;
+    color: #30253b;
+    margin-bottom: 10px;
+}
+
+.success-content p {
+    color: #817987;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+/* Login page */
+.login-section {
+    padding: 40px 42px;
+    background: white;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .main-card {
+        max-width: 750px;
+        grid-template-columns: 1.2fr .8fr;
+    }
+
+    .form-section {
+        padding: 28px;
+    }
+
+    .visual-section {
+        padding: 30px 20px;
+    }
+
+    .visual-content h2 {
+        font-size: 25px;
+    }
+
+    .visual-image {
+        height: 220px;
+    }
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 15px;
+        align-items: flex-start;
+    }
+
+    .background-shape {
+        width: 100%;
+        height: 65%;
+        top: 25%;
+        right: -30%;
+    }
+
+    .main-card {
+        max-width: 500px;
+        grid-template-columns: 1fr;
+        margin: auto;
+    }
+
+    .form-section {
+        padding: 27px 22px;
+    }
+
+    .visual-section {
+        padding: 28px 22px;
+    }
+
+    .visual-content h2 {
+        font-size: 25px;
+    }
+
+    .visual-image {
+        height: 220px;
+    }
+}
+
+@media (max-width: 420px) {
+    .form-section {
+        padding: 23px 16px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .form-heading h1 {
+        font-size: 24px;
+    }
+
+    .visual-section {
+        padding: 24px 17px;
+    }
+
+    .visual-image {
+        height: 190px;
+    }
+
+    .button-area {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 350px) {
+    .form-section {
+        padding: 20px 13px;
+    }
+
+    .form-heading h1 {
+        font-size: 21px;
+    }
+
+    .logo h3 {
+        font-size: 16px;
+    }
+
+    .main-btn, .reset-btn {
+        padding: 9px 18px;
+    }
+}
+
+@media (max-height: 750px) and (min-width: 651px) {
+    body {
+        padding: 12px;
+    }
+
+    .main-card {
+        min-height: auto;
+    }
+
+    .form-section {
+        padding-top: 20px;
+        padding-bottom: 20px;
+    }
+
+    .logo {
+        margin-bottom: 12px;
+    }
+
+    .form-heading {
+        margin-bottom: 15px;
+    }
+
+    .form-grid {
+        gap: 9px 15px;
+    }
+
+    .visual-image {
+        height: 210px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background-shape"></div>
+
+<!-- REGISTRATION PAGE -->
+<div class="main-card" id="registerPage">
+
+    <section class="form-section">
+
+        <div class="logo">
+            <div class="logo-icon">N</div>
+            <div>
+                <h3>NOVA</h3>
+                <p>Explore the Future of Technology</p>
+            </div>
+        </div>
+
+        <div class="form-heading">
+            <h1>Registration Form</h1>
+            <p>Create your account and get started with NOVA.</p>
+        </div>
+
+        <form id="registerForm" novalidate>
+
+            <div class="form-grid">
+
+                <div class="field">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" placeholder="Enter username">
+                    <span class="error" id="usernameError"></span>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="Enter email">
+                    <span class="error" id="emailError"></span>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" maxlength="10" placeholder="Enter phone number">
+                    <span class="error" id="phoneError"></span>
+                </div>
+
+                <div class="field">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob">
+                    <span class="error" id="dobError"></span>
+                </div>
+
+                <div class="field">
+                    <label for="password">Password</label>
+                    <div class="password-box">
+                        <input type="password" id="password" placeholder="Create password">
+                        <button type="button" class="show-btn" onclick="togglePassword('password',this)">Show</button>
+                    </div>
+                    <span class="error" id="passwordError"></span>
+                </div>
+
+                <div class="field">
+                    <label for="gender">Gender</label>
+                    <select id="gender">
+                        <option value="">Select Gender</option>
+                        <option>Female</option>
+                        <option>Male</option>
+                        <option>Other</option>
+                        <option>Prefer not to say</option>
+                    </select>
+                    <span class="error" id="genderError"></span>
+                </div>
+
+                <div class="field full">
+                    <label for="address">Address</label>
+                    <textarea id="address" placeholder="Enter your address"></textarea>
+                    <span class="error" id="addressError"></span>
+                </div>
+
+            </div>
+
+            <div class="button-area">
+                <button type="submit" class="main-btn">Register Now</button>
+                <button type="reset" class="reset-btn">Reset</button>
+            </div>
+
+            <p class="switch-text">
+                Already have an account?
+                <a onclick="showLogin()">Login</a>
+            </p>
+
+        </form>
+    </section>
+
+    <!-- RIGHT IMAGE SECTION -->
+    <section class="visual-section">
+
+        <div class="visual-content">
+
+            <span class="visual-tag">WELCOME TO NOVA</span>
+
+            <h2>Interested in our technology?</h2>
+
+            <p>
+                Discover new opportunities, explore innovation
+                and take your first step towards the digital future.
+            </p>
+
+            <img
+                class="visual-image"
+                src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=85"
+                alt="Technology and digital workspace"
+            >
+
+            <div class="visual-bottom">
+                <span>Explore. Learn. Innovate.</span>
+                <div class="visual-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+<!-- LOGIN PAGE -->
+<div class="main-card hidden" id="loginPage">
+
+    <section class="login-section">
+
+        <div class="logo">
+            <div class="logo-icon">N</div>
+            <div>
+                <h3>NOVA</h3>
+                <p>Explore the Future of Technology</p>
+            </div>
+        </div>
+
+        <div class="form-heading">
+            <h1>Welcome Back!</h1>
+            <p>Login to continue your journey with NOVA.</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+
+            <div class="form-grid">
+
+                <div class="field full">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" placeholder="Enter registered email">
+                    <span class="error" id="loginEmailError"></span>
+                </div>
+
+                <div class="field full">
+                    <label for="loginPassword">Password</label>
+                    <div class="password-box">
+                        <input type="password" id="loginPassword" placeholder="Enter password">
+                        <button type="button" class="show-btn" onclick="togglePassword('loginPassword',this)">Show</button>
+                    </div>
+                    <span class="error" id="loginPasswordError"></span>
+                </div>
+
+            </div>
+
+            <div class="button-area">
+                <button type="submit" class="main-btn">Login</button>
+                <button type="reset" class="reset-btn">Reset</button>
+            </div>
+
+            <p class="switch-text">
+                Don't have an account?
+                <a onclick="showRegister()">Register</a>
+            </p>
+
+        </form>
+    </section>
+
+    <section class="visual-section">
+        <div class="visual-content">
+            <span class="visual-tag">WELCOME BACK</span>
+            <h2>Your next chapter starts here.</h2>
+            <p>Continue exploring technology and creating something amazing.</p>
+
+            <img
+                class="visual-image"
+                src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=900&q=85"
+                alt="Technology circuit board"
+            >
+        </div>
+    </section>
+
+</div>
+
+<!-- SUCCESS PAGE -->
+<div class="main-card hidden" id="successPage">
+
+    <div class="success-content">
+
+        <div class="success-icon">✓</div>
+
+        <h1>Login Successful!</h1>
+
+        <p id="welcomeMessage">
+            Welcome to NOVA.
+        </p>
+
+        <button class="main-btn" onclick="backToRegister()">
+            Back to Registration
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+let registeredUser = null;
+
+const today = new Date();
+
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().split("T")[0];
+
+document.getElementById("dob").max = localToday;
+
+function showPage(pageId) {
+    document.getElementById("registerPage").classList.add("hidden");
+    document.getElementById("loginPage").classList.add("hidden");
+    document.getElementById("successPage").classList.add("hidden");
+
+    document.getElementById(pageId).classList.remove("hidden");
+}
+
+function showLogin() {
+    showPage("loginPage");
+
+    document.getElementById("loginEmail").value =
+        document.getElementById("email").value;
+}
+
+function showRegister() {
+    showPage("registerPage");
+}
+
+function togglePassword(id, button) {
+    const field = document.getElementById(id);
+
+    if (field.type === "password") {
+        field.type = "text";
+        button.textContent = "Hide";
+    } else {
+        field.type = "password";
+        button.textContent = "Show";
+    }
+}
+
+function setError(id, message) {
+    document.getElementById(id + "Error").textContent = message;
+}
+
+function clearErrors(formId) {
+    document.querySelectorAll("#" + formId + " .error").forEach(error => {
+        error.textContent = "";
+    });
+}
+
+/* Phone number validation */
+document.getElementById("phone").addEventListener("input", function() {
+    this.value = this.value.replace(/\D/g, "").slice(0, 10);
+});
+
+/* Registration validation */
+document.getElementById("registerForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+    clearErrors("registerForm");
+
+    const username = document.getElementById("username").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const dob = document.getElementById("dob").value;
+    const password = document.getElementById("password").value;
+    const gender = document.getElementById("gender").value;
+    const address = document.getElementById("address").value.trim();
+
+    let valid = true;
+
+    if (username.length < 3) {
+        setError("username", "Username must contain at least 3 characters.");
+        valid = false;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setError("email", "Enter a valid email address.");
+        valid = false;
+    }
+
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+        setError("phone", "Enter a 10-digit number starting with 6-9.");
+        valid = false;
+    }
+
+    if (!dob || dob >= localToday) {
+        setError("dob", "Select a valid date of birth in the past.");
+        valid = false;
+    }
+
+    const passwordPattern =
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
+
+    if (!passwordPattern.test(password)) {
+        setError("password", "Use 8+ characters with uppercase, lowercase, number and special character.");
+        valid = false;
+    }
+
+    if (!gender) {
+        setError("gender", "Please select your gender.");
+        valid = false;
+    }
+
+    if (address.length < 10) {
+        setError("address", "Address must contain at least 10 characters.");
+        valid = false;
+    }
+
+    if (!valid) return;
+
+    registeredUser = {
+        username,
+        email,
+        phone,
+        dob,
+        password,
+        gender,
+        address
+    };
+
+    document.getElementById("loginEmail").value = email;
+    document.getElementById("loginPassword").value = "";
+
+    alert("Registration successful! Please login.");
+
+    showPage("loginPage");
+});
+
+/* Login validation */
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+
+    e.preventDefault();
+    clearErrors("loginForm");
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    let valid = true;
+
+    if (!email) {
+        setError("loginEmail", "Email is required.");
+        valid = false;
+    }
+
+    if (!password) {
+        setError("loginPassword", "Password is required.");
+        valid = false;
+    }
+
+    if (!valid) return;
+
+    if (!registeredUser) {
+        setError("loginEmail", "Please register first.");
+        return;
+    }
+
+    if (
+        email !== registeredUser.email ||
+        password !== registeredUser.password
+    ) {
+        setError("loginPassword", "Invalid email or password.");
+        return;
+    }
+
+    document.getElementById("welcomeMessage").textContent =
+        "Welcome, " + registeredUser.username +
+        "! You have successfully logged in.";
+
+    showPage("successPage");
+});
+
+/* Reset validation messages */
+document.getElementById("registerForm").addEventListener("reset", function() {
+    setTimeout(() => clearErrors("registerForm"), 0);
+});
+
+document.getElementById("loginForm").addEventListener("reset", function() {
+    setTimeout(() => clearErrors("loginForm"), 0);
+});
+
+/* Back to registration */
+function backToRegister() {
+    registeredUser = null;
+
+    document.getElementById("registerForm").reset();
+    document.getElementById("loginForm").reset();
+
+    clearErrors("registerForm");
+    clearErrors("loginForm");
+
+    showPage("registerPage");
+}
+</script>
+
+</body>
+</html>
